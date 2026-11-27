@@ -114,20 +114,20 @@ const en: Dictionary = {
   },
   home: {
     eyebrow: "For people who already work remotely — or want to get there",
-    title: "Your first journey as a digital nomad, with planning and without illusions.",
+    title: "Your first trip while working, with your feet on the ground.",
     subtitle:
       "We bring together what is scattered today: planning, remote job opportunities, housing information and a community to share experiences with people who have already made the move.",
     ctaPrimary: "Start my plan",
     ctaSecondary: "Explore the platform",
     previewTitle: "Your preparation",
     previewTasks: "7 of 12 steps completed",
-    previewItem1: "Define your source of income",
+    previewItem1: "Confirm your work allows you to travel",
     previewItem2: "Check connectivity at the destination",
-    previewItem3: "Create a return plan",
-    previewChat: "“How do you organize meetings with a 5-hour time difference?”",
+    previewItem3: "Build a support network",
+    previewChat: "“Has anyone worked from Alto Paraíso? How is the internet?”",
     whatTitle: "What is digital nomadism?",
     whatText1:
-      "It's a way of life in which a person works remotely while moving between cities or countries for varying periods of time.",
+      "It's a way of life in which a person works remotely while moving between cities or countries for varying periods of time. Here, the focus is the first step: traveling remote work, starting with trips within Brazil.",
     whatText2:
       "It goes far beyond traveling with a laptop: it involves the type of contract, stable income, housing, connectivity, time zones, visas, health, languages and a support network.",
     dimensions: {
@@ -167,7 +167,7 @@ const en: Dictionary = {
     },
     audienceTitle: "Who the platform is for",
     audience: {
-      remote: { title: "Already working remotely", text: "And want to make your first move safely and in an organized way." },
+      remote: { title: "Already working remotely", text: "And want to make a first trip while working, starting in Brazil, safely and in an organized way." },
       onsite: { title: "Working on-site", text: "And want to prepare for a future move to remote work." },
       nomad: { title: "Already a digital nomad", text: "And want to share experiences and guide people who are starting out." },
     },
@@ -454,6 +454,39 @@ const en: Dictionary = {
     similar: "Similar jobs",
   },
   guide: {
+    viability: {
+      title: "Does my work allow me to travel?",
+      text: "Answer 5 questions to see what is ready and what still needs solving before your first trip.",
+      questions: {
+        remote: "Can your activity be done entirely remotely?",
+        visits: "Are in-person visits to clients or the company required?",
+        agreement: "Have your manager or clients agreed to remote work?",
+        income: "Does your income cover the trip's costs and an emergency fund?",
+        timezone: "Can you keep your team's or clients' working hours?",
+      },
+      answers: { yes: "Yes", no: "No", unsure: "Not sure" },
+      resultReady: "You seem ready to test a short trip within Brazil.",
+      resultAdjust: "It's possible, with a few adjustments before you travel.",
+      resultPrepare: "Not yet. Use this time to prepare, with no rush.",
+      pendingTitle: "What to sort out first:",
+      tips: {
+        remote: "See which parts of your activity can move online and start with those, keeping the rest in person for a while.",
+        visits: "Agree on how often you need to visit and choose a destination you can return from when needed.",
+        agreement: "Talk to your manager or clients and put the remote-work conditions in writing.",
+        income: "Use the calculator on destination pages to estimate cost and reserve before booking.",
+        timezone: "Choose destinations in Brasília's time zone for your first trip.",
+      },
+      note: "Guidance only. Your answers are not saved.",
+    },
+    regulated: {
+      title: "Regulated professions",
+      text: "Professions tied to professional councils, such as health, law or psychology, have their own rules for remote services. A gradual transition tends to be safer.",
+      items: [
+        "Check with your professional council about remote services and registration to work in other states.",
+        "Start by moving only part of your appointments online and keep the rest in person.",
+        "Keep patient or client data confidential while traveling too: a secure connection and a private place for sessions.",
+      ],
+    },
     title: "Guide: ways of working and contracts",
     subtitle: "A clear overview of the main formats for people who want to work remotely and travel.",
     disclaimer:
@@ -478,7 +511,26 @@ const en: Dictionary = {
     subtitle: "Resources to evaluate where to stay, where to work and how to connect with the local community.",
     topicsTitle: "What to evaluate before choosing where to stay",
     destinationsTitle: "Destinations to explore",
-    destinationsText: "Demo cards to compare cost, connectivity and infrastructure.",
+    destinationsText: "Demo cards to compare monthly cost in Brazilian reais, connectivity and infrastructure.",
+    nationalTitle: "Start in Brazil",
+    nationalText: "A first trip within the country lets you test the routine with no visa, currency exchange or time-zone change. It is the gradual path most people prefer.",
+    abroadTitle: "Next step: abroad",
+    abroadText: "For when your routine has been tested. Requires research on visas, insurance, exchange rates and time zones.",
+    sourceNote: "Source: illustrative estimates prepared for this demo (Nov. 2026). Not official data.",
+    abroadNoticeTitle: "International destination",
+    abroadNoticeText: "Before going abroad, confirm entry and remote-work rules for your passport in official sources, get health insurance and account for exchange-rate swings in your budget.",
+    budget: {
+      title: "How much do I need?",
+      text: "Compare your income with this destination's estimated cost and see a reference emergency fund.",
+      income: "Net monthly income (R$)",
+      months: "Months of reserve",
+      avgCost: "Estimated monthly cost (average)",
+      reserve: "Reserve for {n} months",
+      balance: "Left over each month",
+      negative: "Your income does not cover the estimated cost. Consider a cheaper destination, a shorter stay or a bigger reserve before you go.",
+      positive: "Your income covers the estimated cost. Still, keep the reserve aside for emergencies and for the trip back.",
+      disclaimer: "Illustrative calculation with demo data. Not financial advice.",
+    },
     demoNotice:
       "Cost estimates, connectivity scores, coworking spaces and comments are illustrative and fictional. Always confirm with up-to-date sources before making any decision.",
     filters: {

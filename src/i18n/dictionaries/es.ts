@@ -114,20 +114,20 @@ const es: Dictionary = {
   },
   home: {
     eyebrow: "Para quienes ya trabajan en remoto — o quieren llegar allí",
-    title: "Tu primer viaje como nómada digital, con planificación y sin ilusiones.",
+    title: "Tu primer viaje trabajando, con los pies en la tierra.",
     subtitle:
       "Reunimos en un solo lugar lo que hoy está disperso: planificación, oportunidades de trabajo remoto, información sobre vivienda y una comunidad para compartir experiencias con quienes ya recorrieron este camino.",
     ctaPrimary: "Empezar mi planificación",
     ctaSecondary: "Explorar la plataforma",
     previewTitle: "Tu preparación",
     previewTasks: "7 de 12 etapas completadas",
-    previewItem1: "Definir la fuente de ingresos",
+    previewItem1: "Confirmar si tu trabajo permite viajar",
     previewItem2: "Verificar la conectividad en el destino",
-    previewItem3: "Crear un plan de regreso",
-    previewChat: "«¿Cómo organizan reuniones con 5 horas de diferencia?»",
+    previewItem3: "Crear una red de apoyo",
+    previewChat: "«¿Alguien trabajó desde Alto Paraíso? ¿Cómo es internet?»",
     whatTitle: "¿Qué es el nomadismo digital?",
     whatText1:
-      "Es un modo de vida en el que la persona trabaja en remoto mientras se desplaza entre ciudades o países por períodos variables.",
+      "Es un modo de vida en el que la persona trabaja en remoto mientras se desplaza entre ciudades o países por períodos variables. Aquí, el foco es el primer paso: el trabajo remoto itinerante, empezando por viajes dentro de Brasil.",
     whatText2:
       "Va mucho más allá de viajar con un portátil: implica la forma de contratación, ingresos estables, vivienda, conectividad, husos horarios, visados, salud, idiomas y una red de apoyo.",
     dimensions: {
@@ -167,7 +167,7 @@ const es: Dictionary = {
     },
     audienceTitle: "Para quién es la plataforma",
     audience: {
-      remote: { title: "Ya trabajas en remoto", text: "Y quieres hacer tu primer traslado con seguridad y organización." },
+      remote: { title: "Ya trabajas en remoto", text: "Y quieres hacer tu primer viaje trabajando, empezando por Brasil, con seguridad y organización." },
       onsite: { title: "Trabajas de forma presencial", text: "Y quieres prepararte para una futura transición al trabajo remoto." },
       nomad: { title: "Ya eres nómada digital", text: "Y quieres compartir experiencias y orientar a quienes empiezan." },
     },
@@ -454,6 +454,39 @@ const es: Dictionary = {
     similar: "Vacantes similares",
   },
   guide: {
+    viability: {
+      title: "¿Mi trabajo me permite viajar?",
+      text: "Responde 5 preguntas para ver qué está listo y qué falta resolver antes del primer viaje.",
+      questions: {
+        remote: "¿Tu actividad puede hacerse totalmente a distancia?",
+        visits: "¿Hay visitas presenciales obligatorias a clientes o a la empresa?",
+        agreement: "¿Tu gestión o tus clientes ya aceptaron el trabajo remoto?",
+        income: "¿Tus ingresos cubren los costos del viaje y un fondo de emergencia?",
+        timezone: "¿Puedes mantener los horarios de tu equipo o de tus clientes?",
+      },
+      answers: { yes: "Sí", no: "No", unsure: "No sé" },
+      resultReady: "Pareces lista o listo para probar un viaje corto dentro de Brasil.",
+      resultAdjust: "Es posible, con algunos ajustes antes de viajar.",
+      resultPrepare: "Todavía no. Usa este momento para prepararte, sin prisa.",
+      pendingTitle: "Qué resolver antes:",
+      tips: {
+        remote: "Mira qué partes de tu actividad pueden pasar a lo online y empieza por ellas, manteniendo el resto presencial por un tiempo.",
+        visits: "Acuerda con la empresa o los clientes la frecuencia de las visitas y elige un destino desde donde puedas volver cuando haga falta.",
+        agreement: "Habla con tu gestión o tus clientes y deja por escrito las condiciones del trabajo remoto.",
+        income: "Usa la calculadora en las páginas de destino para estimar costo y reserva antes de reservar.",
+        timezone: "Prefiere destinos en el huso de Brasilia en el primer viaje.",
+      },
+      note: "Verificación orientativa. Las respuestas no se guardan.",
+    },
+    regulated: {
+      title: "Profesiones reguladas",
+      text: "Las profesiones vinculadas a consejos profesionales, como salud, derecho o psicología, tienen reglas propias para la atención a distancia. Una transición gradual suele ser más segura.",
+      items: [
+        "Consulta al consejo de tu categoría sobre la teleatención y el registro para actuar en otros estados.",
+        "Empieza pasando solo parte de las atenciones a lo online y mantén el resto presencial.",
+        "Garantiza la confidencialidad de los datos de pacientes o clientes también en viaje: conexión segura y un lugar reservado para las atenciones.",
+      ],
+    },
     title: "Guía: formas de trabajo y contratación",
     subtitle: "Un panorama didáctico de los principales formatos para quienes quieren trabajar en remoto y viajar.",
     disclaimer:
@@ -478,7 +511,26 @@ const es: Dictionary = {
     subtitle: "Recursos para evaluar dónde quedarte, dónde trabajar y cómo integrarte a la comunidad local.",
     topicsTitle: "Qué evaluar antes de elegir dónde quedarte",
     destinationsTitle: "Destinos para explorar",
-    destinationsText: "Tarjetas de demostración para comparar costo, conectividad e infraestructura.",
+    destinationsText: "Tarjetas de demostración para comparar el costo mensual en reales, la conectividad y la infraestructura.",
+    nationalTitle: "Empieza por Brasil",
+    nationalText: "Un primer viaje dentro del país permite probar la rutina sin visado, cambio de moneda ni cambio de huso. Es el camino gradual que la mayoría prefiere.",
+    abroadTitle: "Próximo paso: exterior",
+    abroadText: "Para cuando la rutina esté probada. Requiere investigar visado, seguro, tipo de cambio y huso horario.",
+    sourceNote: "Fuente: estimaciones ilustrativas elaboradas para esta demostración (nov. 2026). No son datos oficiales.",
+    abroadNoticeTitle: "Destino internacional",
+    abroadNoticeText: "Antes de ir al exterior, confirma en fuentes oficiales las reglas de entrada y de trabajo remoto para tu pasaporte, contrata un seguro de salud y considera la variación cambiaria en el presupuesto.",
+    budget: {
+      title: "¿Cuánto necesito?",
+      text: "Compara tus ingresos con el costo estimado de este destino y mira un fondo de referencia.",
+      income: "Ingreso mensual neto (R$)",
+      months: "Meses de reserva",
+      avgCost: "Costo mensual estimado (promedio)",
+      reserve: "Reserva para {n} meses",
+      balance: "Sobra por mes",
+      negative: "Tus ingresos no cubren el costo estimado. Considera un destino más barato, una estadía más corta o una reserva mayor antes de ir.",
+      positive: "Tus ingresos cubren el costo estimado. Aun así, guarda la reserva para imprevistos y para el regreso.",
+      disclaimer: "Cálculo ilustrativo con datos de demostración. No es asesoramiento financiero.",
+    },
     demoNotice:
       "Las estimaciones de costo, índices de conectividad, coworkings y comentarios son ilustrativos y ficticios. Confirma siempre en fuentes actualizadas antes de cualquier decisión.",
     filters: {

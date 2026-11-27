@@ -33,6 +33,22 @@ export const safetySections: GuideSection[] = [
     ],
   },
   {
+    id: "rede-de-apoio",
+    title: { pt: "Viajar sozinha e manter uma rede de apoio", en: "Traveling alone and keeping a support network", es: "Viajar sola y mantener una red de apoyo" },
+    intro: {
+      pt: "Quem já trabalha viajando relata insegurança por ser mulher e a distância da família. Alguns cuidados ajudam a reduzir esses riscos.",
+      en: "People who already work while traveling report feeling unsafe as women and missing their families. Some precautions help reduce these risks.",
+      es: "Quienes ya trabajan viajando relatan inseguridad por ser mujeres y la distancia de la familia. Algunos cuidados ayudan a reducir esos riesgos.",
+    },
+    items: [
+      { pt: "Compartilhe sua localização e o endereço da hospedagem com uma pessoa de confiança e combine horários para se falarem.", en: "Share your location and lodging address with someone you trust and agree on times to talk.", es: "Comparte tu ubicación y la dirección del alojamiento con una persona de confianza y acuerden horarios para hablar." },
+      { pt: "Prefira hospedagens com avaliações de outras mulheres e chegue ao destino durante o dia.", en: "Prefer lodging reviewed by other women and arrive at your destination during the day.", es: "Prefiere alojamientos con reseñas de otras mujeres y llega al destino de día." },
+      { pt: "Não divulgue em tempo real nas redes sociais onde você está hospedada.", en: "Don't post where you are staying on social media in real time.", es: "No publiques en tiempo real en redes sociales dónde te alojas." },
+      { pt: "Procure a comunidade local ou grupos de quem trabalha remotamente na cidade antes de chegar, para não ficar sem contatos.", en: "Look for the local community or remote-worker groups in the city before you arrive, so you are not without contacts.", es: "Busca la comunidad local o grupos de trabajo remoto en la ciudad antes de llegar, para no quedarte sin contactos." },
+      { pt: "No Brasil, guarde os números 190 (Polícia Militar), 192 (SAMU) e 180 (Central de Atendimento à Mulher).", en: "In Brazil, save the numbers 190 (Military Police), 192 (ambulance, SAMU) and 180 (Women's Assistance Hotline).", es: "En Brasil, guarda los números 190 (Policía Militar), 192 (SAMU) y 180 (Central de Atención a la Mujer)." },
+    ],
+  },
+  {
     id: "dados-pessoais",
     title: { pt: "Como proteger seus dados pessoais", en: "How to protect your personal data", es: "Cómo proteger tus datos personales" },
     intro: {

@@ -21,7 +21,7 @@ const topicIcons: Record<HousingTopic["icon"], typeof Home> = {
 };
 const regions: Region[] = ["brazil", "latam", "europe", "asia"];
 const housingTypes: HousingType[] = ["coliving", "longStay", "workExchange", "temporary", "apartment"];
-const costSteps = [1000, 1500, 2000, 2500];
+const costSteps = [4000, 5000, 6000, 8000, 10000];
 const connSteps = [70, 80, 85];
 
 export default function HousingPage() {
@@ -81,7 +81,7 @@ export default function HousingPage() {
 
         <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-4 grid gap-3 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-5">
           <FilterSelect id="h-region" label={hs.filters.region} value={region} onChange={setRegion} options={regions.map((r) => ({ value: r, label: t.labels.region[r] }))} />
-          <FilterSelect id="h-cost" label={hs.filters.maxCost} value={maxCost} onChange={setMaxCost} anyLabel={hs.filters.noLimit} options={costSteps.map((c) => ({ value: String(c), label: formatMoney(c, "USD") }))} />
+          <FilterSelect id="h-cost" label={hs.filters.maxCost} value={maxCost} onChange={setMaxCost} anyLabel={hs.filters.noLimit} options={costSteps.map((c) => ({ value: String(c), label: formatMoney(c, "BRL") }))} />
           <FilterSelect id="h-conn" label={hs.filters.minConnectivity} value={minConn} onChange={setMinConn} options={connSteps.map((c) => ({ value: String(c), label: `${c}+` }))} />
           <FilterSelect id="h-type" label={hs.filters.housingType} value={type} onChange={setType} options={housingTypes.map((h) => ({ value: h, label: t.labels.housingType[h] }))} />
           <div>
@@ -104,7 +104,18 @@ export default function HousingPage() {
         {state.status === "success" && (results.length === 0 ? (
           <EmptyState title={hs.emptyTitle} text={hs.emptyText} action={<Button variant="outline" onClick={clear}>{t.common.clearFilters}</Button>} />
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{results.map((d) => <DestinationCard key={d.id} destination={d} />)}</div>
+          <div className="space-y-8">
+            {[
+              { key: "national", list: results.filter((d) => d.region === "brazil"), title: hs.nationalTitle, text: hs.nationalText },
+              { key: "abroad", list: results.filter((d) => d.region !== "brazil"), title: hs.abroadTitle, text: hs.abroadText },
+            ].filter((g) => g.list.length > 0).map((g) => (
+              <section key={g.key} aria-labelledby={`dest-${g.key}`}>
+                <h3 id={`dest-${g.key}`} className="text-base font-semibold">{g.title}</h3>
+                <p className="mb-3 text-sm text-muted">{g.text}</p>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{g.list.map((d) => <DestinationCard key={d.id} destination={d} />)}</div>
+              </section>
+            ))}
+          </div>
         ))}
       </section>
     </div>

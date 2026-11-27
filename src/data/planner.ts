@@ -7,11 +7,11 @@ export const plannerTemplates: PlannerTaskTemplate[] = [
     id: "income",
     category: "work",
     priority: "high",
-    title: { pt: "Definir fonte de renda", en: "Define your source of income", es: "Definir la fuente de ingresos" },
+    title: { pt: "Confirmar se seu trabalho permite viajar", en: "Confirm your work allows you to travel", es: "Confirmar si tu trabajo permite viajar" },
     description: {
-      pt: "Confirme se seu trabalho atual permite atuar de outro lugar, por quanto tempo e em quais condições. Se for buscar novas fontes, mapeie clientes, vagas ou projetos antes de viajar.",
-      en: "Confirm whether your current job allows you to work from elsewhere, for how long and under which conditions. If you need new sources, map clients, jobs or projects before you travel.",
-      es: "Confirma si tu trabajo actual permite trabajar desde otro lugar, por cuánto tiempo y en qué condiciones. Si buscarás nuevas fuentes, identifica clientes, vacantes o proyectos antes de viajar.",
+      pt: "Converse com a gestão ou com os clientes: há visitas presenciais obrigatórias? Por quanto tempo e em quais condições você pode trabalhar de outro lugar? Sua atividade pode ser feita a distância? Se for buscar novas fontes de renda, mapeie clientes, vagas ou projetos antes de viajar.",
+      en: "Talk to your manager or clients: are in-person visits required? For how long and under which conditions can you work from elsewhere? Can your activity be done remotely? If you need new income sources, map clients, jobs or projects before you travel.",
+      es: "Habla con tu gestión o tus clientes: ¿hay visitas presenciales obligatorias? ¿Por cuánto tiempo y en qué condiciones puedes trabajar desde otro lugar? ¿Tu actividad puede hacerse a distancia? Si buscarás nuevas fuentes de ingresos, identifica clientes, vacantes o proyectos antes de viajar.",
     },
   },
   {
@@ -41,11 +41,11 @@ export const plannerTemplates: PlannerTaskTemplate[] = [
     id: "destination",
     category: "destination",
     priority: "medium",
-    title: { pt: "Pesquisar destino", en: "Research your destination", es: "Investigar el destino" },
+    title: { pt: "Escolher um primeiro destino no Brasil", en: "Choose a first destination in Brazil", es: "Elegir un primer destino en Brasil" },
     description: {
-      pt: "Compare custo de vida, clima, idioma, segurança e comunidade local. Prefira começar por um destino com boa infraestrutura.",
-      en: "Compare cost of living, climate, language, safety and local community. Consider starting with a destination with good infrastructure.",
-      es: "Compara costo de vida, clima, idioma, seguridad y comunidad local. Considera empezar por un destino con buena infraestructura.",
+      pt: "Comece com uma viagem curta dentro do país, sem visto, câmbio nem mudança de fuso, para testar a rotina. Compare custo, internet, segurança e comunidade local. O exterior pode ser o próximo passo.",
+      en: "Start with a short trip within the country, with no visa, currency exchange or time-zone change, to test your routine. Compare cost, internet, safety and local community. Going abroad can be the next step.",
+      es: "Empieza con un viaje corto dentro del país, sin visado, cambio de moneda ni cambio de huso, para probar la rutina. Compara costo, internet, seguridad y comunidad local. El exterior puede ser el próximo paso.",
     },
   },
   {
@@ -131,11 +131,11 @@ export const plannerTemplates: PlannerTaskTemplate[] = [
     id: "emergency",
     category: "safety",
     priority: "high",
-    title: { pt: "Criar plano de retorno ou emergência", en: "Create a return or emergency plan", es: "Crear un plan de regreso o emergencia" },
+    title: { pt: "Criar rede de apoio e plano de emergência", en: "Build a support network and emergency plan", es: "Crear red de apoyo y plan de emergencia" },
     description: {
-      pt: "Defina contatos de emergência, endereço do consulado, reserva para uma passagem de volta e critérios para decidir voltar antes do previsto.",
-      en: "Set emergency contacts, the consulate's address, money for a return ticket and criteria for deciding to come back earlier than planned.",
-      es: "Define contactos de emergencia, la dirección del consulado, un fondo para un pasaje de regreso y criterios para decidir volver antes de lo previsto.",
+      pt: "Combine com a família como e quando vão se falar, compartilhe sua localização com alguém de confiança, defina contatos de emergência, guarde dinheiro para a volta e critérios para decidir voltar antes do previsto. No exterior, anote o endereço do consulado.",
+      en: "Agree with your family how and when you will talk, share your location with someone you trust, set emergency contacts, keep money for the trip back and criteria for returning earlier than planned. Abroad, note the consulate's address.",
+      es: "Acuerda con tu familia cómo y cuándo hablarán, comparte tu ubicación con alguien de confianza, define contactos de emergencia, guarda dinero para el regreso y criterios para volver antes de lo previsto. En el exterior, anota la dirección del consulado.",
     },
   },
 ];

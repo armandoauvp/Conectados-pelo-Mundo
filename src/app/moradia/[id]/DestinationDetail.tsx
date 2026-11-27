@@ -9,7 +9,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Field, Textarea } from "@/components/ui/Field";
+import { Field, Input, Textarea } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/States";
@@ -61,7 +61,7 @@ function Content({ d }: { d: Destination }) {
   };
 
   const stats = [
-    { icon: Coins, label: hs.monthlyCost, value: `${formatMoney(d.monthlyCost.min, "USD")} – ${formatMoney(d.monthlyCost.max, "USD")}`, hint: hs.monthlyCostHint },
+    { icon: Coins, label: hs.monthlyCost, value: `${formatMoney(d.monthlyCost.min, "BRL")} – ${formatMoney(d.monthlyCost.max, "BRL")}`, hint: hs.monthlyCostHint },
     { icon: Wifi, label: hs.connectivity, value: <ConnectivityMeter value={d.connectivity} />, hint: hs.connectivityHint },
     {
       icon: ShieldCheck, label: hs.safetyIndex,
@@ -107,6 +107,8 @@ function Content({ d }: { d: Destination }) {
           </div>
         ))}
       </dl>
+      <p className="mt-2 text-xs text-muted">{hs.sourceNote}</p>
+      {d.region !== "brazil" && <Notice tone="info" className="mt-4" title={hs.abroadNoticeTitle}>{hs.abroadNoticeText}</Notice>}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-4">
@@ -158,6 +160,7 @@ function Content({ d }: { d: Destination }) {
         </div>
 
         <aside className="space-y-4">
+          <BudgetCard d={d} />
           <Card className="p-5">
             <h2 className="font-semibold">{hs.housingTypes}</h2>
             <div className="mt-3 flex flex-wrap gap-1.5">{d.housing.map((h) => <Badge key={h}>{t.labels.housingType[h]}</Badge>)}</div>
@@ -186,5 +189,37 @@ function Content({ d }: { d: Destination }) {
         </aside>
       </div>
     </>
+  );
+}
+
+/** Calculadora de orçamento (achado A1: insegurança financeira; requisito R6). */
+function BudgetCard({ d }: { d: Destination }) {
+  const { t, fmt, formatMoney } = useI18n();
+  const b = t.housing.budget;
+  const [income, setIncome] = useState("");
+  const [months, setMonths] = useState("3");
+  const avg = Math.round((d.monthlyCost.min + d.monthlyCost.max) / 2);
+  const inc = Number(income.replace(/\D/g, ""));
+  const m = Math.min(12, Math.max(1, Number(months) || 1));
+  const balance = inc - avg;
+  const reserve = avg * m;
+  return (
+    <Card as="section" aria-labelledby="budget-t" className="p-5">
+      <h2 id="budget-t" className="flex items-center gap-2 font-semibold"><Coins className="h-4 w-4 text-primary" aria-hidden />{b.title}</h2>
+      <p className="mt-1 text-xs text-muted">{b.text}</p>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <Field label={b.income}>{(f) => <Input {...f} inputMode="numeric" placeholder="6000" value={income} onChange={(e) => setIncome(e.target.value)} />}</Field>
+        <Field label={b.months}>{(f) => <Input {...f} type="number" min={1} max={12} value={months} onChange={(e) => setMonths(e.target.value)} />}</Field>
+      </div>
+      <dl className="mt-4 space-y-2 text-sm" aria-live="polite">
+        <div className="flex justify-between gap-2"><dt className="text-muted">{b.avgCost}</dt><dd className="font-semibold">{formatMoney(avg, "BRL")}</dd></div>
+        <div className="flex justify-between gap-2"><dt className="text-muted">{fmt(b.reserve, { n: m })}</dt><dd className="font-semibold">{formatMoney(reserve, "BRL")}</dd></div>
+        {inc > 0 && (
+          <div className="flex justify-between gap-2"><dt className="text-muted">{b.balance}</dt><dd className={cn("font-semibold", balance < 0 ? "text-danger" : "text-success")}>{formatMoney(balance, "BRL")}</dd></div>
+        )}
+      </dl>
+      {inc > 0 && <p className={cn("mt-3 rounded-xl p-3 text-xs", balance < 0 ? "bg-danger-soft" : "bg-success-soft")}>{balance < 0 ? b.negative : b.positive}</p>}
+      <p className="mt-3 text-[11px] text-muted">{b.disclaimer}</p>
+    </Card>
   );
 }

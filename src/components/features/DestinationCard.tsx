@@ -38,7 +38,7 @@ export function DestinationCard({ destination: d }: { destination: Destination }
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex items-center justify-between gap-2">
             <dt className="text-muted">{t.housing.monthlyCost}</dt>
-            <dd className="font-semibold">{formatMoney(d.monthlyCost.min, "USD")}–{formatMoney(d.monthlyCost.max, "USD")}</dd>
+            <dd className="font-semibold">{formatMoney(d.monthlyCost.min, "BRL")}–{formatMoney(d.monthlyCost.max, "BRL")}</dd>
           </div>
           <div className="flex items-center justify-between gap-2">
             <dt className="flex items-center gap-1.5 text-muted"><Wifi className="h-3.5 w-3.5" aria-hidden />{t.housing.connectivity}</dt>

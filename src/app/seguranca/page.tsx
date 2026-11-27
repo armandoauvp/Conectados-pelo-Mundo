@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, CheckCircle2, FileText, Handshake, Home, Lock, Scale, ShieldCheck, Users } from "lucide-react";
+import { BriefcaseBusiness, CheckCircle2, FileText, Handshake, HeartHandshake, Home, Lock, Scale, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +14,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { useStore } from "@/store/AppStore";
 
 const sectionIcons: Record<string, typeof ShieldCheck> = {
-  "vagas-suspeitas": BriefcaseBusiness, moradia: Home, "dados-pessoais": Lock, negociacoes: Handshake, regras: Users,
+  "vagas-suspeitas": BriefcaseBusiness, moradia: Home, "rede-de-apoio": HeartHandshake, "dados-pessoais": Lock, negociacoes: Handshake, regras: Users,
 };
 const reportTypes = ["job", "housing", "harassment", "scam", "privacy", "other"] as const;
 
