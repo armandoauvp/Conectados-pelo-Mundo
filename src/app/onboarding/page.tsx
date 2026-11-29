@@ -17,11 +17,11 @@ import { useStore } from "@/store/AppStore";
 import type { Concern, Stage, Timeframe, UserProfile } from "@/store/types";
 
 const stages: Stage[] = ["remote", "onsite", "nomad", "exploring"];
-const areas: (JobArea | "other")[] = ["design", "development", "marketing", "data", "support", "education", "product", "writing", "finance", "other"];
+const areas: (JobArea | "other")[] = ["design", "development", "marketing", "data", "support", "education", "product", "writing", "finance", "health", "other"];
 const workTypes: WorkType[] = ["clt", "pj", "freelancer", "autonomous", "entrepreneur", "other"];
 const regions: Region[] = ["brazil", "latam", "europe", "northAmerica", "asia"];
 const timeframes: Timeframe[] = ["3m", "6m", "12m", "later", "undecided"];
-const concerns: Concern[] = ["work", "income", "housing", "language", "safety", "visa", "planning", "community", "other"];
+const concerns: Concern[] = ["planning", "work", "income", "contract", "housing", "connectivity", "visa", "language", "community", "safety", "wellbeing", "other"];
 const stageIcons = { remote: Wifi, onsite: Briefcase, nomad: Globe2, exploring: Compass };
 const experienceByStage: Record<Stage, ExperienceLevel> = { remote: "first", onsite: "none", nomad: "experienced", exploring: "none" };
 

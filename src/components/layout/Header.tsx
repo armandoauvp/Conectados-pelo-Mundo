@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Menu, Search } from "lucide-react";
+import { Bookmark, Menu, Search, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -11,7 +11,7 @@ import { Avatar } from "../ui/Avatar";
 import { Modal } from "../ui/Modal";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
-import { isActive, navItems, secondaryNav } from "./nav";
+import { isActive, navItems, safetyItem, secondaryNav } from "./nav";
 import { SearchDialog } from "./SearchDialog";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -45,16 +45,30 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                  aria-current={isActive(pathname, item.href, item.match) ? "page" : undefined}
                   className={cn(
                     "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    isActive(pathname, item.href) ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2 hover:text-fg",
+                    isActive(pathname, item.href, item.match) ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2 hover:text-fg",
                   )}
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li aria-hidden className="mx-1 h-5 w-px bg-border" />
+            <li>
+              <Link
+                href="/seguranca"
+                aria-current={isActive(pathname, "/seguranca") ? "page" : undefined}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  isActive(pathname, "/seguranca") ? "bg-accent-soft text-accent" : "text-accent hover:bg-accent-soft",
+                )}
+              >
+                <ShieldCheck className="h-4 w-4" aria-hidden />
+                {t.nav.safety}
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -96,9 +110,9 @@ export function Header() {
       <Modal open={menuOpen} onClose={() => setMenuOpen(false)} title={t.nav.menu} closeLabel={t.common.close} size="sm" position="top">
         <nav aria-label={t.nav.mainNav}>
           <ul className="space-y-1">
-            {[{ href: "/", label: t.nav.home, icon: null }, ...navItems(t), ...secondaryNav(t)].map((item) => {
+            {[{ href: "/", label: t.nav.home, icon: null }, ...navItems(t), safetyItem(t), ...secondaryNav(t)].map((item) => {
               const Icon = item.icon;
-              const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href);
+              const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href, "match" in item ? (item.match as string[]) : []);
               return (
                 <li key={item.href}>
                   <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium", active ? "bg-primary-soft text-primary" : "hover:bg-surface-2")}>

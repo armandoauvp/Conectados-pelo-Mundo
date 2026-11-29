@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PillarNav } from "@/components/layout/PillarNav";
 import { Progress } from "@/components/ui/Progress";
 import { EmptyState, Skeleton } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
@@ -21,7 +22,7 @@ import { usePlannerProgress, useStore } from "@/store/AppStore";
 import type { PlannerTask } from "@/store/types";
 
 const priorities: Priority[] = ["high", "medium", "low"];
-const categories: TaskCategory[] = ["work", "finance", "documents", "destination", "housing", "connectivity", "health", "equipment", "safety"];
+const categories: TaskCategory[] = ["planning", "work", "contract", "housing", "connectivity", "documents", "community", "safety", "wellbeing"];
 const priorityTone = { high: "accent", medium: "sky", low: "neutral" } as const;
 
 export default function PlannerPage() {
@@ -35,7 +36,7 @@ export default function PlannerPage() {
   const [priority, setPriority] = useState<Priority | "all">("all");
   const [category, setCategory] = useState<TaskCategory | "all">("all");
   const [newTitle, setNewTitle] = useState("");
-  const [newCategory, setNewCategory] = useState<TaskCategory>("destination");
+  const [newCategory, setNewCategory] = useState<TaskCategory>("planning");
   const [newPriority, setNewPriority] = useState<Priority>("medium");
   const [addError, setAddError] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -69,6 +70,7 @@ export default function PlannerPage() {
 
   return (
     <div className="container pb-10">
+      <PillarNav pillar="planner" />
       <PageHeader
         title={p.title}
         subtitle={p.subtitle}
@@ -147,7 +149,7 @@ export default function PlannerPage() {
               <Field label={p.addLabel} error={addError}>
                 {(f) => <Input {...f} value={newTitle} onChange={(e) => { setNewTitle(e.target.value); setAddError(null); }} placeholder={p.addPlaceholder} maxLength={80} />}
               </Field>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                 <Field label={p.category}>
                   {(f) => (
                     <Select {...f} value={newCategory} onChange={(e) => setNewCategory(e.target.value as TaskCategory)}>

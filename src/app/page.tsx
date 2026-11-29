@@ -20,12 +20,14 @@ export default function HomePage() {
   const startHref = state.profile ? "/painel" : "/onboarding";
 
   const dimensions = [
-    { icon: Briefcase, ...h.dimensions.work },
-    { icon: Wallet, ...h.dimensions.income },
+    { icon: ListChecks, ...h.dimensions.planning },
+    { icon: Wallet, ...h.dimensions.work },
+    { icon: Scale, ...h.dimensions.contract },
     { icon: Home, ...h.dimensions.housing },
     { icon: Wifi, ...h.dimensions.connectivity },
     { icon: FileCheck2, ...h.dimensions.documents },
     { icon: Users, ...h.dimensions.community },
+    { icon: ShieldCheck, ...h.dimensions.safety },
   ];
   const pillars = [
     { icon: ListChecks, href: "/planejador", tone: "bg-primary-soft text-primary", ...h.pillars.planning },
@@ -56,6 +58,11 @@ export default function HomePage() {
               <LinkButton href={startHref} size="lg">{h.ctaPrimary}<ArrowRight className="h-4 w-4" aria-hidden /></LinkButton>
               <LinkButton href="/trabalho" size="lg" variant="outline">{h.ctaSecondary}</LinkButton>
             </div>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+              {h.principles.map((p) => (
+                <li key={p} className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary" aria-hidden />{p}</li>
+              ))}
+            </ul>
           </div>
           <HeroPreview />
         </div>
@@ -68,6 +75,7 @@ export default function HomePage() {
             <h2 id="what-title" className="text-2xl font-bold sm:text-3xl">{h.whatTitle}</h2>
             <p className="mt-4 leading-relaxed text-muted">{h.whatText1}</p>
             <p className="mt-3 leading-relaxed text-muted">{h.whatText2}</p>
+            <p className="mt-4 flex gap-2 rounded-xl bg-surface-2 p-3 text-sm"><HeartPulse className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />{h.dimensionsNote}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {dimensions.map(({ icon: Icon, title, text }) => (
@@ -115,6 +123,7 @@ export default function HomePage() {
             <LinkButton href="/seguranca" variant="outline" className="mt-6 border-white/25 bg-transparent text-white hover:bg-white/10">
               <ShieldCheck className="h-4 w-4" aria-hidden />{h.realityCta}
             </LinkButton>
+            <p className="mt-6 text-xs leading-relaxed text-white/55">{h.realitySource}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {reality.map(({ icon: Icon, title, text }) => (

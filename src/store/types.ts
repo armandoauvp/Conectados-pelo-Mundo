@@ -5,7 +5,7 @@ import type {
 
 export type Stage = "remote" | "onsite" | "nomad" | "exploring";
 export type Timeframe = "3m" | "6m" | "12m" | "later" | "undecided";
-export type Concern = "work" | "income" | "housing" | "language" | "safety" | "visa" | "planning" | "community" | "other";
+export type Concern = "planning" | "work" | "income" | "contract" | "housing" | "connectivity" | "visa" | "language" | "community" | "safety" | "wellbeing" | "other";
 export type Visibility = "public" | "community" | "private";
 
 export interface UserProfile {

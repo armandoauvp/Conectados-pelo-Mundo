@@ -14,6 +14,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PillarNav } from "@/components/layout/PillarNav";
 import { EmptyState, Skeleton } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
 import { destinations } from "@/data/destinations";
@@ -24,7 +25,7 @@ import { needsModeration, useFeed } from "@/lib/community";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/store/AppStore";
 
-const categories: PostCategory[] = ["work", "housing", "planning", "destinations", "documents", "community", "wellbeing"];
+const categories: PostCategory[] = ["work", "housing", "planning", "destinations", "documents", "community", "safety", "wellbeing"];
 const langs: LanguageCode[] = ["pt", "en", "es"];
 
 function CommunityInner() {
@@ -66,6 +67,7 @@ function CommunityInner() {
 
   return (
     <div className="container pb-10">
+      <PillarNav pillar="community" />
       <PageHeader
         title={c.title}
         subtitle={c.subtitle}

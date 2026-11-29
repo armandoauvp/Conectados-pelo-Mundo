@@ -1,7 +1,12 @@
 import type { PlannerTaskTemplate } from "./types";
 import type { PlannerTask } from "@/store/types";
 
-/** Checklist padrão da primeira jornada. */
+/**
+ * Checklist padrão da primeira jornada: 12 tarefas que cobrem os oito componentes
+ * do problema (planejamento; trabalho e renda; contrato e impostos; moradia;
+ * conectividade; documentos e visto; comunidade e idioma; segurança e confiança),
+ * com o bem-estar (rotina, fuso e saúde) como tema transversal.
+ */
 export const plannerTemplates: PlannerTaskTemplate[] = [
   {
     id: "income",
@@ -9,43 +14,54 @@ export const plannerTemplates: PlannerTaskTemplate[] = [
     priority: "high",
     title: { pt: "Confirmar se seu trabalho permite viajar", en: "Confirm your work allows you to travel", es: "Confirmar si tu trabajo permite viajar" },
     description: {
-      pt: "Converse com a gestão ou com os clientes: há visitas presenciais obrigatórias? Por quanto tempo e em quais condições você pode trabalhar de outro lugar? Sua atividade pode ser feita a distância? Se for buscar novas fontes de renda, mapeie clientes, vagas ou projetos antes de viajar.",
-      en: "Talk to your manager or clients: are in-person visits required? For how long and under which conditions can you work from elsewhere? Can your activity be done remotely? If you need new income sources, map clients, jobs or projects before you travel.",
-      es: "Habla con tu gestión o tus clientes: ¿hay visitas presenciales obligatorias? ¿Por cuánto tiempo y en qué condiciones puedes trabajar desde otro lugar? ¿Tu actividad puede hacerse a distancia? Si buscarás nuevas fuentes de ingresos, identifica clientes, vacantes o proyectos antes de viajar.",
+      pt: "Converse com a gestão ou com os clientes: há visitas presenciais obrigatórias? Por quanto tempo e em quais condições você pode trabalhar de outro lugar? Sua atividade pode ser feita a distância? Use a checagem “Meu trabalho permite viajar?” no guia de contratação.",
+      en: "Talk to your manager or clients: are in-person visits required? For how long and under which conditions can you work from elsewhere? Can your activity be done remotely? Use the “Can my work travel?” check in the contract guide.",
+      es: "Habla con tu gestión o tus clientes: ¿hay visitas presenciales obligatorias? ¿Por cuánto tiempo y en qué condiciones puedes trabajar desde otro lugar? ¿Tu actividad puede hacerse a distancia? Usa la verificación “¿Mi trabajo permite viajar?” en la guía de contratación.",
     },
   },
   {
     id: "finance",
-    category: "finance",
+    category: "work",
     priority: "high",
-    title: { pt: "Verificar estabilidade financeira", en: "Check your financial stability", es: "Verificar la estabilidad financiera" },
+    title: { pt: "Montar uma reserva financeira", en: "Build a financial reserve", es: "Armar una reserva financiera" },
     description: {
-      pt: "Calcule uma reserva de emergência para alguns meses, considere variação cambial e verifique como receberá pagamentos fora do país.",
-      en: "Calculate an emergency fund for a few months, consider exchange-rate swings and check how you will receive payments abroad.",
-      es: "Calcula un fondo de emergencia para algunos meses, considera la variación cambiaria y verifica cómo recibirás pagos en el exterior.",
+      pt: "Calcule uma reserva para alguns meses de custo de vida e para a passagem de volta. Se a renda variar, use a média dos meses mais fracos, não dos melhores.",
+      en: "Set aside a reserve for a few months of living costs and for the trip back. If your income varies, use the average of your weakest months, not your best.",
+      es: "Calcula una reserva para algunos meses de costo de vida y para el pasaje de regreso. Si tus ingresos varían, usa el promedio de los meses más flojos, no de los mejores.",
     },
   },
   {
-    id: "documents",
-    category: "documents",
+    id: "contract",
+    category: "contract",
     priority: "high",
     sensitive: true,
-    title: { pt: "Organizar documentos", en: "Organize your documents", es: "Organizar documentos" },
+    title: { pt: "Entender seu contrato e seus impostos", en: "Understand your contract and taxes", es: "Entender tu contrato y tus impuestos" },
     description: {
-      pt: "Passaporte com validade, documentos de identificação, comprovantes de renda e cópias digitais em local seguro.",
-      en: "A valid passport, ID documents, proof of income and digital copies stored somewhere safe.",
-      es: "Pasaporte vigente, documentos de identidad, comprobantes de ingresos y copias digitales en un lugar seguro.",
+      pt: "Confira no guia de contratação o que muda para CLT, PJ, freelancer, autônomo ou contrato internacional. Se for PJ ou autônomo, veja com um contador como emitir notas e recolher impostos enquanto viaja.",
+      en: "Check in the contract guide what changes for CLT, PJ, freelance, self-employed or international contracts. If you are PJ or self-employed, ask an accountant how to issue invoices and pay taxes while traveling.",
+      es: "Revisa en la guía de contratación qué cambia para CLT, PJ, freelance, autónomo o contrato internacional. Si eres PJ o autónomo, consulta con un contador cómo emitir facturas y pagar impuestos mientras viajas.",
     },
   },
   {
     id: "destination",
-    category: "destination",
-    priority: "medium",
+    category: "planning",
+    priority: "high",
     title: { pt: "Escolher um primeiro destino no Brasil", en: "Choose a first destination in Brazil", es: "Elegir un primer destino en Brasil" },
     description: {
-      pt: "Comece com uma viagem curta dentro do país, sem visto, câmbio nem mudança de fuso, para testar a rotina. Compare custo, internet, segurança e comunidade local. O exterior pode ser o próximo passo.",
-      en: "Start with a short trip within the country, with no visa, currency exchange or time-zone change, to test your routine. Compare cost, internet, safety and local community. Going abroad can be the next step.",
-      es: "Empieza con un viaje corto dentro del país, sin visado, cambio de moneda ni cambio de huso, para probar la rutina. Compara costo, internet, seguridad y comunidad local. El exterior puede ser el próximo paso.",
+      pt: "Comece com uma viagem curta dentro do país, sem visto, câmbio nem mudança de fuso, para testar a rotina. Compare custo, internet, segurança e comunidade local nas páginas de destino. O exterior pode ser o próximo passo.",
+      en: "Start with a short trip within the country, with no visa, currency exchange or time-zone change, to test your routine. Compare cost, internet, safety and local community on the destination pages. Going abroad can be the next step.",
+      es: "Empieza con un viaje corto dentro del país, sin visado, cambio de moneda ni cambio de huso, para probar la rutina. Compara costo, internet, seguridad y comunidad local en las páginas de destino. El exterior puede ser el próximo paso.",
+    },
+  },
+  {
+    id: "costs",
+    category: "planning",
+    priority: "high",
+    title: { pt: "Estimar o custo da viagem", en: "Estimate the cost of the trip", es: "Estimar el costo del viaje" },
+    description: {
+      pt: "Liste transporte, moradia, alimentação, coworking, seguro, taxas e impostos e some uma margem para imprevistos. A calculadora em cada destino compara esse custo com a sua renda.",
+      en: "List transport, housing, food, coworking, insurance, fees and taxes and add a margin for the unexpected. The calculator on each destination compares that cost with your income.",
+      es: "Enumera transporte, alojamiento, comida, coworking, seguro, tasas e impuestos y suma un margen para imprevistos. La calculadora de cada destino compara ese costo con tus ingresos.",
     },
   },
   {
@@ -63,68 +79,57 @@ export const plannerTemplates: PlannerTaskTemplate[] = [
     id: "connectivity",
     category: "connectivity",
     priority: "high",
-    title: { pt: "Verificar conectividade", en: "Check connectivity", es: "Verificar la conectividad" },
+    title: { pt: "Garantir internet e equipamentos", en: "Secure internet and equipment", es: "Asegurar internet y equipos" },
     description: {
-      pt: "Confirme a velocidade da internet na moradia, pesquise chips locais ou eSIM e tenha um plano B (coworking ou roteador móvel).",
-      en: "Confirm internet speed where you'll stay, look into local SIM cards or eSIM and have a plan B (a coworking space or mobile hotspot).",
-      es: "Confirma la velocidad de internet en el alojamiento, investiga chips locales o eSIM y ten un plan B (coworking o router móvil).",
+      pt: "Confirme a velocidade da internet na moradia, tenha um plano B (coworking, chip de outra operadora ou roteador móvel) e leve o notebook revisado, com backup em nuvem e autenticação em dois fatores.",
+      en: "Confirm the internet speed where you'll stay, have a plan B (coworking, a SIM from another carrier or a mobile hotspot) and bring a serviced laptop with cloud backup and two-factor authentication.",
+      es: "Confirma la velocidad de internet en el alojamiento, ten un plan B (coworking, un chip de otra operadora o un router móvil) y lleva el portátil revisado, con copia en la nube y autenticación en dos pasos.",
     },
   },
   {
-    id: "timezone",
-    category: "work",
-    priority: "medium",
-    title: { pt: "Avaliar fuso horário", en: "Evaluate the time zone", es: "Evaluar el huso horario" },
-    description: {
-      pt: "Compare o fuso do destino com o da sua equipe ou clientes e combine horários de disponibilidade antes de viajar.",
-      en: "Compare the destination's time zone with your team's or clients' and agree on availability hours before you travel.",
-      es: "Compara el huso horario del destino con el de tu equipo o clientes y acuerda horarios de disponibilidad antes de viajar.",
-    },
-  },
-  {
-    id: "costs",
-    category: "finance",
-    priority: "high",
-    title: { pt: "Planejar custos", en: "Plan your costs", es: "Planificar los costos" },
-    description: {
-      pt: "Liste passagens, moradia, alimentação, transporte, coworking, seguro, taxas bancárias e impostos. Some uma margem para imprevistos.",
-      en: "List flights, housing, food, transport, coworking, insurance, bank fees and taxes. Add a margin for the unexpected.",
-      es: "Enumera pasajes, alojamiento, comida, transporte, coworking, seguro, comisiones bancarias e impuestos. Suma un margen para imprevistos.",
-    },
-  },
-  {
-    id: "visa",
+    id: "documents",
     category: "documents",
-    priority: "high",
+    priority: "medium",
     sensitive: true,
-    title: { pt: "Pesquisar questões de visto", en: "Research visa requirements", es: "Investigar cuestiones de visado" },
+    title: { pt: "Organizar documentos (e visto, se for ao exterior)", en: "Organize documents (and a visa, if going abroad)", es: "Organizar documentos (y visado, si vas al exterior)" },
     description: {
-      pt: "Verifique nos canais oficiais do país de destino as regras de entrada para o seu passaporte, tempo de permanência e se há visto específico para trabalho remoto.",
-      en: "Check the destination country's official channels for entry rules for your passport, length of stay and whether there is a specific remote-work visa.",
-      es: "Consulta en los canales oficiales del país de destino las reglas de entrada para tu pasaporte, tiempo de permanencia y si existe una visa específica para trabajo remoto.",
+      pt: "Para viagens no Brasil, leve documento com foto e guarde cópias digitais em local seguro. Antes de ir ao exterior, confira nos canais oficiais do país as regras de entrada para o seu passaporte, o tempo de permanência e se trabalhar remotamente é permitido.",
+      en: "For trips within Brazil, bring a photo ID and keep digital copies somewhere safe. Before going abroad, check the country's official channels for entry rules for your passport, length of stay and whether remote work is allowed.",
+      es: "Para viajes dentro de Brasil, lleva un documento con foto y guarda copias digitales en un lugar seguro. Antes de ir al exterior, consulta en los canales oficiales del país las reglas de entrada para tu pasaporte, el tiempo de permanencia y si se permite trabajar en remoto.",
+    },
+  },
+  {
+    id: "community",
+    category: "community",
+    priority: "medium",
+    title: { pt: "Encontrar comunidade no destino", en: "Find community at the destination", es: "Encontrar comunidad en el destino" },
+    description: {
+      pt: "Pergunte na comunidade quem já trabalhou de lá, procure grupos locais e coworkings para não chegar sem contatos. Se for a um lugar com outro idioma, aprenda o básico antes.",
+      en: "Ask in the community who has worked from there, look for local groups and coworking spaces so you don't arrive without contacts. If the place speaks another language, learn the basics first.",
+      es: "Pregunta en la comunidad quién ya trabajó desde allí, busca grupos locales y coworkings para no llegar sin contactos. Si el lugar habla otro idioma, aprende lo básico antes.",
+    },
+  },
+  {
+    id: "routine",
+    category: "wellbeing",
+    priority: "medium",
+    title: { pt: "Planejar rotina, horários e descanso", en: "Plan your routine, hours and rest", es: "Planificar rutina, horarios y descanso" },
+    description: {
+      pt: "Defina horários de trabalho e de descanso, um lugar fixo para trabalhar e, se houver outro fuso, a sua disponibilidade para a equipe ou os clientes. Viajar trabalhando sem rotina costuma levar a sobrecarga e isolamento.",
+      en: "Set working and rest hours, a fixed place to work and, if there's a time difference, your availability for your team or clients. Working while traveling without a routine often leads to overload and isolation.",
+      es: "Define horarios de trabajo y de descanso, un lugar fijo para trabajar y, si hay otro huso, tu disponibilidad para el equipo o los clientes. Viajar trabajando sin rutina suele llevar a la sobrecarga y al aislamiento.",
     },
   },
   {
     id: "health",
-    category: "health",
+    category: "wellbeing",
     priority: "high",
     sensitive: true,
-    title: { pt: "Organizar seguro e saúde", en: "Arrange insurance and health care", es: "Organizar seguro y salud" },
+    title: { pt: "Organizar saúde e seguro", en: "Arrange health care and insurance", es: "Organizar salud y seguro" },
     description: {
-      pt: "Contrate seguro com cobertura adequada ao destino, verifique vacinas recomendadas e leve receitas de medicamentos de uso contínuo.",
-      en: "Get insurance with adequate coverage for the destination, check recommended vaccines and bring prescriptions for ongoing medication.",
-      es: "Contrata un seguro con cobertura adecuada al destino, verifica las vacunas recomendadas y lleva recetas de medicamentos de uso continuo.",
-    },
-  },
-  {
-    id: "equipment",
-    category: "equipment",
-    priority: "medium",
-    title: { pt: "Preparar equipamentos de trabalho", en: "Prepare your work equipment", es: "Preparar el equipo de trabajo" },
-    description: {
-      pt: "Notebook revisado, adaptadores de tomada, backup em nuvem, gerenciador de senhas e autenticação em dois fatores ativada.",
-      en: "A serviced laptop, plug adapters, cloud backup, a password manager and two-factor authentication turned on.",
-      es: "Portátil revisado, adaptadores de enchufe, copia de seguridad en la nube, gestor de contraseñas y autenticación en dos pasos activada.",
+      pt: "Veja se seu plano de saúde cobre o destino ou contrate um seguro adequado, confira vacinas recomendadas e leve receitas de medicamentos de uso contínuo.",
+      en: "Check whether your health plan covers the destination or get suitable insurance, check recommended vaccines and bring prescriptions for ongoing medication.",
+      es: "Verifica si tu plan de salud cubre el destino o contrata un seguro adecuado, revisa las vacunas recomendadas y lleva recetas de medicamentos de uso continuo.",
     },
   },
   {

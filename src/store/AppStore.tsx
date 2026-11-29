@@ -58,6 +58,22 @@ interface StoreValue extends Actions {
 
 const StoreContext = createContext<StoreValue | null>(null);
 
+const validCategories: TaskCategory[] = ["planning", "work", "contract", "housing", "connectivity", "documents", "community", "safety", "wellbeing"];
+
+/** Mantém o progresso salvo quando o checklist padrão muda de versão. */
+function migratePlanner(stored?: PlannerTask[]): PlannerTask[] {
+  if (!stored?.length) return defaultPlanner();
+  const byId = new Map(stored.map((t) => [t.id, t]));
+  const base = defaultPlanner().map((t) => {
+    const old = byId.get(t.id);
+    return old && !old.custom ? { ...t, done: old.done, notes: old.notes, priority: old.priority ?? t.priority } : t;
+  });
+  const custom = stored
+    .filter((t) => t.custom)
+    .map((t) => (validCategories.includes(t.category) ? t : { ...t, category: "planning" as TaskCategory }));
+  return [...base, ...custom];
+}
+
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(createInitialState);
   const [hydrated, setHydrated] = useState(false);
@@ -67,7 +83,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   // Carrega do localStorage após a montagem (evita divergência entre servidor e cliente).
   useEffect(() => {
     const stored = storage.get<Partial<AppState> | null>(STATE_KEY, null);
-    if (stored) setState({ ...createInitialState(), ...stored, prefs: { ...createInitialState().prefs, ...stored.prefs } });
+    if (stored) setState({ ...createInitialState(), ...stored, planner: migratePlanner(stored.planner), prefs: { ...createInitialState().prefs, ...stored.prefs } });
     setHydrated(true);
   }, []);
 
@@ -94,7 +110,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       return nowDone;
     },
     updateTask: (id, patch) => update((s) => ({ ...s, planner: s.planner.map((t) => (t.id === id ? { ...t, ...patch } : t)) })),
-    addTask: (title, category = "destination", priority = "medium") => {
+    addTask: (title, category = "planning", priority = "medium") => {
       const task: PlannerTask = { id: uid("task"), title, category, priority, done: false, notes: "", custom: true };
       update((s) => ({ ...s, planner: [...s.planner, task] }));
       return task;

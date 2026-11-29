@@ -89,11 +89,11 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "t3", name: "Rafael N.", color: "#925806",
-    role: { pt: "Atendimento · em transição para o remoto", en: "Customer service · moving to remote", es: "Atención al cliente · en transición al remoto" },
+    role: { pt: "Fisioterapeuta · em transição para o atendimento on-line", en: "Physiotherapist · moving to online care", es: "Fisioterapeuta · en transición a la atención en línea" },
     text: {
-      pt: "Ainda trabalho presencialmente, mas entender as formas de contratação me ajudou a traçar um plano realista para os próximos dois anos.",
-      en: "I still work on-site, but understanding the types of contracts helped me draw up a realistic plan for the next two years.",
-      es: "Todavía trabajo de forma presencial, pero entender las formas de contratación me ayudó a trazar un plan realista para los próximos dos años.",
+      pt: "Ainda atendo presencialmente. Entender as formas de contratação e começar com parte dos atendimentos on-line me ajudou a traçar um plano realista, por etapas.",
+      en: "I still see patients in person. Understanding the types of contracts and starting with some sessions online helped me draw up a realistic, step-by-step plan.",
+      es: "Todavía atiendo de forma presencial. Entender las formas de contratación y empezar con parte de la atención en línea me ayudó a trazar un plan realista, por etapas.",
     },
   },
 ];
@@ -141,8 +141,8 @@ export const suggestions: Suggestion[] = [
   },
   {
     id: "s-visa", concern: "visa", href: "/planejador",
-    title: { pt: "Pesquise vistos em fontes oficiais", en: "Research visas in official sources", es: "Investiga visados en fuentes oficiales" },
-    text: { pt: "Regras dependem do seu passaporte. Use o planejador para registrar fontes e prazos.", en: "Rules depend on your passport. Use the planner to record sources and deadlines.", es: "Las reglas dependen de tu pasaporte. Usa el planificador para registrar fuentes y plazos." },
+    title: { pt: "Organize documentos e, para o exterior, vistos", en: "Organize documents and, for trips abroad, visas", es: "Organiza documentos y, para el exterior, visados" },
+    text: { pt: "No Brasil, basta documento com foto. Para o exterior, as regras dependem do passaporte: consulte canais oficiais e registre prazos no planejador.", en: "In Brazil, a photo ID is enough. Abroad, rules depend on your passport: check official channels and record deadlines in the planner.", es: "En Brasil, basta un documento con foto. Para el exterior, las reglas dependen del pasaporte: consulta canales oficiales y registra plazos en el planificador." },
     cta: { pt: "Ir para a tarefa", en: "Go to task", es: "Ir a la tarea" },
   },
   {
@@ -157,30 +157,62 @@ export const suggestions: Suggestion[] = [
     text: { pt: "Pessoas com selo de mentoria estão disponíveis para conversar com iniciantes.", en: "People with a mentor badge are available to talk with beginners.", es: "Las personas con sello de mentoría están disponibles para conversar con principiantes." },
     cta: { pt: "Ir para a comunidade", en: "Go to community", es: "Ir a la comunidad" },
   },
+  {
+    id: "s-contract", concern: "contract", href: "/trabalho/guia",
+    title: { pt: "Entenda seu contrato e seus impostos", en: "Understand your contract and taxes", es: "Entiende tu contrato y tus impuestos" },
+    text: { pt: "Veja o que muda para quem viaja em cada forma de contratação e quando procurar um contador.", en: "See what changes for travelers under each type of contract and when to talk to an accountant.", es: "Mira qué cambia para quien viaja en cada forma de contratación y cuándo buscar un contador." },
+    cta: { pt: "Ler o guia", en: "Read the guide", es: "Leer la guía" },
+  },
+  {
+    id: "s-connectivity", concern: "connectivity", href: "/moradia",
+    title: { pt: "Compare a internet dos destinos", en: "Compare internet across destinations", es: "Compara la internet de los destinos" },
+    text: { pt: "Cada destino mostra conectividade estimada, coworkings e um plano B de conexão.", en: "Each destination shows estimated connectivity, coworking spaces and a backup connection plan.", es: "Cada destino muestra conectividad estimada, coworkings y un plan B de conexión." },
+    cta: { pt: "Ver destinos", en: "See destinations", es: "Ver destinos" },
+  },
+  {
+    id: "s-wellbeing", concern: "wellbeing", href: "/planejador",
+    title: { pt: "Planeje rotina e descanso", en: "Plan your routine and rest", es: "Planifica rutina y descanso" },
+    text: { pt: "Trabalhar viajando exige horários definidos para não virar sobrecarga. Comece pela tarefa de rotina no planejador.", en: "Working while traveling needs set hours so it doesn't turn into overload. Start with the routine task in the planner.", es: "Trabajar viajando exige horarios definidos para que no se convierta en sobrecarga. Empieza por la tarea de rutina en el planificador." },
+    cta: { pt: "Abrir planejador", en: "Open planner", es: "Abrir planificador" },
+  },
 ];
+
+/** Sugestão extra para quem ainda trabalha presencialmente (público secundário). */
+export const onsiteSuggestion: Suggestion = {
+  id: "s-onsite", concern: "work", href: "/trabalho/guia#regulamentadas",
+  title: { pt: "Planeje a transição por etapas", en: "Plan the transition step by step", es: "Planifica la transición por etapas" },
+  text: { pt: "Veja se sua atividade pode ser feita a distância, o que vale para profissões regulamentadas e como começar com parte do trabalho on-line.", en: "See whether your work can be done remotely, what applies to regulated professions and how to start with part of your work online.", es: "Mira si tu actividad puede hacerse a distancia, qué aplica a las profesiones reguladas y cómo empezar con parte del trabajo en línea." },
+  cta: { pt: "Ver o guia", en: "See the guide", es: "Ver la guía" },
+};
 
 /** Categorias de publicação relacionadas a cada preocupação (para recomendações). */
 export const concernToCategory: Record<Concern, PostCategory[]> = {
+  planning: ["planning"],
   work: ["work"],
   income: ["planning", "work"],
+  contract: ["work", "documents"],
   housing: ["housing", "destinations"],
-  language: ["community", "destinations"],
-  safety: ["documents", "wellbeing"],
+  connectivity: ["destinations", "housing"],
   visa: ["documents"],
-  planning: ["planning"],
-  community: ["community", "wellbeing"],
+  language: ["community", "destinations"],
+  community: ["community", "safety"],
+  safety: ["safety", "wellbeing"],
+  wellbeing: ["wellbeing"],
   other: ["planning"],
 };
 
 /** Tarefas do planejador relacionadas a cada preocupação. */
 export const concernToTasks: Record<Concern, string[]> = {
-  work: ["income", "timezone"],
+  planning: ["destination", "costs"],
+  work: ["income"],
   income: ["finance", "costs"],
-  housing: ["housing", "connectivity"],
-  language: ["destination"],
-  safety: ["emergency", "health"],
-  visa: ["visa", "documents"],
-  planning: ["costs", "emergency"],
-  community: ["destination"],
+  contract: ["contract"],
+  housing: ["housing"],
+  connectivity: ["connectivity"],
+  visa: ["documents"],
+  language: ["community"],
+  community: ["community", "emergency"],
+  safety: ["emergency"],
+  wellbeing: ["routine", "health"],
   other: [],
 };

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PillarNav } from "@/components/layout/PillarNav";
 import { CardSkeletonGrid, EmptyState, ErrorState } from "@/components/ui/States";
 import { housingTopics, type HousingTopic } from "@/data/content";
 import type { HousingType, Region } from "@/data/types";
@@ -53,6 +54,7 @@ export default function HousingPage() {
 
   return (
     <div className="container pb-10">
+      <PillarNav pillar="housing" />
       <PageHeader title={hs.title} subtitle={hs.subtitle} />
 
       <section aria-labelledby="topics-title">

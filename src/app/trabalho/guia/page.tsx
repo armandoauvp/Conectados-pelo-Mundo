@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CircleMinus, CirclePlus, ClipboardCheck, Route, Stethoscope } from "lucide-react";
+import { ArrowRight, CircleMinus, CirclePlus, ClipboardCheck, Route, Stethoscope } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PillarNav } from "@/components/layout/PillarNav";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { workGuides } from "@/data/guides";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -20,7 +21,7 @@ export default function GuidePage() {
 
   return (
     <div className="container pb-10">
-      <Link href="/trabalho" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-fg"><ArrowLeft className="h-4 w-4" aria-hidden />{t.work.backToList}</Link>
+      <PillarNav pillar="work" />
       <PageHeader title={g.title} subtitle={g.subtitle} className="pt-4 sm:pt-4" />
       <Notice tone="warning" title={t.common.important}>{g.disclaimer}</Notice>
 

@@ -87,11 +87,11 @@ export const safetySections: GuideSection[] = [
       es: "Queremos un espacio acogedor para personas de distintos orígenes, cuerpos, idiomas y realidades.",
     },
     items: [
-      { pt: "Respeite todas as pessoas. Discriminação, assédio e discurso de ódio resultam em remoção.", en: "Respect everyone. Discrimination, harassment and hate speech lead to removal.", es: "Respeta a todas las personas. La discriminación, el acoso y el discurso de odio implican expulsión." },
+      { pt: "Respeite todas as pessoas. Discriminação, assédio e discurso de ódio não são aceitos.", en: "Respect everyone. Discrimination, harassment and hate speech are not accepted.", es: "Respeta a todas las personas. No se aceptan la discriminación, el acoso ni el discurso de odio." },
       { pt: "Compartilhe experiências, não promessas. Evite vender o nomadismo como solução fácil.", en: "Share experiences, not promises. Avoid selling nomadism as an easy fix.", es: "Comparte experiencias, no promesas. Evita vender el nomadismo como una solución fácil." },
       { pt: "Indique fontes quando falar de vistos, impostos ou saúde.", en: "Cite sources when talking about visas, taxes or health.", es: "Indica fuentes cuando hables de visados, impuestos o salud." },
       { pt: "Considere o impacto da sua presença nas comunidades locais.", en: "Consider the impact of your presence on local communities.", es: "Considera el impacto de tu presencia en las comunidades locales." },
-      { pt: "Publicidade e links de afiliados passam por revisão da moderação.", en: "Advertising and affiliate links are reviewed by moderators.", es: "La publicidad y los enlaces de afiliados pasan por revisión de moderación." },
+      { pt: "Não use a comunidade para publicidade ou links de afiliados.", en: "Don't use the community for advertising or affiliate links.", es: "No uses la comunidad para publicidad ni enlaces de afiliados." },
     ],
   },
 ];

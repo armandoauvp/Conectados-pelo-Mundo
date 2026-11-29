@@ -7,7 +7,7 @@ export type LanguageCode = "pt" | "en" | "es" | "fr" | "de" | "it";
 
 export type JobArea =
   | "design" | "development" | "marketing" | "data" | "support"
-  | "education" | "product" | "writing" | "finance";
+  | "education" | "product" | "writing" | "finance" | "health";
 export type ContractType = "clt" | "pj" | "freelancer" | "international" | "autonomous" | "other";
 export type JobLevel = "junior" | "mid" | "senior";
 export type Modality = "anywhere" | "timezone" | "async" | "country";
@@ -81,7 +81,7 @@ export interface DemoUser {
   color: string;
 }
 
-export type PostCategory = "work" | "housing" | "planning" | "destinations" | "documents" | "community" | "wellbeing";
+export type PostCategory = "work" | "housing" | "planning" | "destinations" | "documents" | "community" | "safety" | "wellbeing";
 export type PostType = "question" | "story";
 
 export interface PostComment {
@@ -123,9 +123,10 @@ export interface Conversation {
   messages: ChatMessage[];
 }
 
+/** Os oito componentes do problema + bem-estar (tema transversal). */
 export type TaskCategory =
-  | "work" | "finance" | "documents" | "destination" | "housing"
-  | "connectivity" | "health" | "equipment" | "safety";
+  | "planning" | "work" | "contract" | "housing" | "connectivity"
+  | "documents" | "community" | "safety" | "wellbeing";
 export type Priority = "high" | "medium" | "low";
 
 export interface PlannerTaskTemplate {

@@ -36,7 +36,7 @@ export function JobCard({ job, compact }: { job: Job; compact?: boolean }) {
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap gap-1.5">
             <Badge tone="sky">{t.labels.contract[job.contract]}</Badge>
-            {job.verified && <VerifiedBadge />}
+            {job.verified ? <VerifiedBadge /> : <Badge title={t.work.unverifiedHint}>{t.work.unverified}</Badge>}
           </div>
           <h3 className="font-semibold leading-snug">
             <Link href={`/trabalho/${job.id}`} className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none">

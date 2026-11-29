@@ -24,7 +24,7 @@ import { usePlannerProgress, useStore } from "@/store/AppStore";
 import type { Stage, UserProfile, Visibility } from "@/store/types";
 
 const languages: LanguageCode[] = ["pt", "en", "es", "fr", "de", "it"];
-const areas: (JobArea | "other")[] = ["design", "development", "marketing", "data", "support", "education", "product", "writing", "finance", "other"];
+const areas: (JobArea | "other")[] = ["design", "development", "marketing", "data", "support", "education", "product", "writing", "finance", "health", "other"];
 const workTypes: WorkType[] = ["clt", "pj", "freelancer", "autonomous", "entrepreneur", "other"];
 const stages: Stage[] = ["remote", "onsite", "nomad", "exploring"];
 const experiences: ExperienceLevel[] = ["none", "first", "some", "experienced"];

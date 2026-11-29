@@ -1,4 +1,4 @@
-import { concernToCategory, concernToTasks, suggestions } from "@/data/content";
+import { concernToCategory, concernToTasks, onsiteSuggestion, suggestions } from "@/data/content";
 import { destinations } from "@/data/destinations";
 import { jobs } from "@/data/jobs";
 import { getTemplate } from "@/data/planner";
@@ -22,12 +22,12 @@ export function recommendedJobs(profile: UserProfile | null, limit = 3): Job[] {
   return scored.sort((a, b) => b.score - a.score || b.j.postedAt.localeCompare(a.j.postedAt)).slice(0, limit).map((x) => x.j);
 }
 
-export function recommendedPosts(profile: UserProfile | null, feed: Post[], limit = 3): Post[] {
+export function recommendedPosts(profile: UserProfile | null, feed: Post[], limit = 3, lang = "pt"): Post[] {
   const cats = new Set((profile?.concerns ?? ["planning"]).flatMap((c) => concernToCategory[c]));
   const interests = new Set(profile?.interests ?? []);
   return [...feed]
     .filter((p) => !p.pendingReview && p.authorId !== "me")
-    .map((p) => ({ p, score: (cats.has(p.category) ? 3 : 0) + (p.destinationId && interests.has(p.destinationId) ? 2 : 0) + p.likes / 50 }))
+    .map((p) => ({ p, score: (cats.has(p.category) ? 3 : 0) + (p.destinationId && interests.has(p.destinationId) ? 2 : 0) + (p.lang === lang ? 2 : 0) + p.likes / 50 }))
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((x) => x.p);
@@ -36,7 +36,8 @@ export function recommendedPosts(profile: UserProfile | null, feed: Post[], limi
 export function personalSuggestions(profile: UserProfile | null, limit = 3) {
   const concerns = profile?.concerns?.length ? profile.concerns : (["planning", "work", "safety"] as const);
   const list = suggestions.filter((s) => (concerns as readonly string[]).includes(s.concern));
-  return (list.length ? list : suggestions).slice(0, limit);
+  const base = list.length ? list : suggestions;
+  return (profile?.stage === "onsite" ? [onsiteSuggestion, ...base] : base).slice(0, limit);
 }
 
 /** Próximas tarefas: pendentes, priorizando as ligadas às preocupações e à prioridade. */

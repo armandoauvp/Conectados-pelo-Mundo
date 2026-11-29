@@ -52,12 +52,13 @@ export function JobDetail({ id }: { id: string }) {
             <div className="min-w-0">
               <div className="flex flex-wrap gap-1.5">
                 <Badge tone="sky">{t.labels.contract[job.contract]}</Badge>
-                {job.verified && <VerifiedBadge />}
+                {job.verified ? <VerifiedBadge /> : <Badge title={w.unverifiedHint}>{w.unverified}</Badge>}
                 <Badge tone="accent">{t.common.demo}</Badge>
               </div>
               <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{title}</h1>
               <p className="mt-2 flex items-center gap-2 text-muted"><Building2 className="h-4 w-4" aria-hidden />{job.company} <span className="text-xs">({w.exampleCompany})</span></p>
               <p className="mt-1 text-sm text-muted">{fmt(w.posted, { date: formatDate(job.postedAt) })}</p>
+              <p className="mt-1 text-sm text-muted"><span className="font-medium text-fg">{w.sourceLabel}</span> {job.verified ? w.sourceVerified : w.sourceUnverified}</p>
 
               <Card as="section" aria-labelledby="about" className="mt-6 p-5">
                 <h2 id="about" className="font-semibold">{w.about}</h2>

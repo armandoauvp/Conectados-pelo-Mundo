@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PillarNav } from "@/components/layout/PillarNav";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/States";
 import { getUser } from "@/data/users";
 import type { ChatMessage, Conversation } from "@/data/types";
@@ -44,6 +45,7 @@ function ConversationsInner() {
 
   return (
     <div className="container pb-6">
+      <PillarNav pillar="community" className={cn(selected && "hidden lg:flex")} />
       <PageHeader title={m.title} subtitle={m.subtitle} className={cn(selected && "hidden lg:flex")} />
       <div className={cn("grid overflow-hidden rounded-2xl border border-border bg-surface shadow-card lg:h-[calc(100vh-15rem)] lg:min-h-[520px] lg:grid-cols-[320px_1fr]", selected && "mt-4 lg:mt-0")}>
         {/* Lista */}

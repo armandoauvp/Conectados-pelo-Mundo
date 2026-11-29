@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { Input, Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PillarNav } from "@/components/layout/PillarNav";
 import { CardSkeletonGrid, EmptyState, ErrorState } from "@/components/ui/States";
 import { monthlyUsd } from "@/data/jobs";
 import type { ContractType, JobArea, JobLevel, LanguageCode, Modality, Region, TzGroup } from "@/data/types";
@@ -18,7 +19,7 @@ import { useAsync } from "@/lib/useAsync";
 import { cn, normalize } from "@/lib/utils";
 import { api } from "@/services";
 
-const areas: JobArea[] = ["design", "development", "marketing", "data", "support", "education", "product", "writing", "finance"];
+const areas: JobArea[] = ["design", "development", "marketing", "data", "support", "education", "product", "writing", "finance", "health"];
 const contracts: ContractType[] = ["clt", "pj", "freelancer", "international", "autonomous"];
 const langs: LanguageCode[] = ["pt", "en", "es"];
 const tzs: TzGroup[] = ["americas", "europeAfrica", "asiaPacific", "flexible"];
@@ -63,6 +64,7 @@ function WorkPageInner() {
 
   return (
     <div className="container pb-10">
+      <PillarNav pillar="work" />
       <PageHeader title={w.title} subtitle={w.subtitle} />
       <Notice tone="demo" title={t.common.demoData}>{w.demoNotice}</Notice>
 

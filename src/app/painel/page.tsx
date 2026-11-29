@@ -20,10 +20,10 @@ import { taskTitle } from "@/lib/planner";
 import { interestDestinations, nextTasks, personalSuggestions, recommendedJobs, recommendedPosts } from "@/lib/recommendations";
 import { usePlannerProgress, useStore } from "@/store/AppStore";
 
-const categoryOrder: TaskCategory[] = ["work", "finance", "documents", "destination", "housing", "connectivity", "health", "equipment", "safety"];
+const categoryOrder: TaskCategory[] = ["planning", "work", "contract", "housing", "connectivity", "documents", "community", "safety", "wellbeing"];
 
 export default function DashboardPage() {
-  const { t, l, fmt, formatList } = useI18n();
+  const { t, l, fmt, formatList, locale } = useI18n();
   const { state, hydrated, toggleTask, dismissWelcome } = useStore();
   const progress = usePlannerProgress();
   const feed = useFeed();
@@ -50,7 +50,7 @@ export default function DashboardPage() {
   const tasks = nextTasks(state.planner, profile);
   const suggestions = personalSuggestions(profile);
   const jobs = recommendedJobs(profile);
-  const posts = recommendedPosts(profile, feed);
+  const posts = recommendedPosts(profile, feed, 3, locale);
   const dests = interestDestinations(profile);
 
   const byCategory = categoryOrder

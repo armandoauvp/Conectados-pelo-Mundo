@@ -89,7 +89,7 @@ function Content({ d }: { d: Destination }) {
             variant="outline"
             className="h-10"
             disabled={inPlanner}
-            onClick={() => { addTask(taskName, "destination", "medium"); toast(fmt(hs.addedToPlanner, { city })); }}
+            onClick={() => { addTask(taskName, "planning", "medium"); toast(fmt(hs.addedToPlanner, { city })); }}
           >
             <ListPlus className="h-4 w-4" aria-hidden />{inPlanner ? hs.alreadyInPlanner : hs.addToPlanner}
           </Button>
