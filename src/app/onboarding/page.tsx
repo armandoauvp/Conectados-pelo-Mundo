@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Briefcase, Compass, Globe2, PartyPopper, Wifi } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, Compass, Globe2, Wifi } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -100,13 +100,12 @@ export default function OnboardingPage() {
     return (
       <div className="container max-w-2xl py-12 sm:py-16">
         <Card className="p-6 text-center sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success"><PartyPopper className="h-7 w-7" aria-hidden /></span>
-          <h1 className="mt-5 text-2xl font-bold">{fmt(o.resultTitle, { name: draft.name ?? "" })}</h1>
+          <h1 className="text-2xl font-bold">{fmt(o.resultTitle, { name: draft.name ?? "" })}</h1>
           <p className="mt-2 text-muted">{o.resultText}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {(draft.concerns ?? []).map((c) => <span key={c} className="rounded-full bg-surface-2 px-3 py-1 text-sm">{t.labels.concern[c]}</span>)}
+            {(draft.concerns ?? []).map((c) => <span key={c} className="rounded-md bg-surface-2 px-2.5 py-1 text-sm">{t.labels.concern[c]}</span>)}
           </div>
-          <Button size="lg" className="mt-8" onClick={() => router.push("/painel")}>{o.resultCta}<ArrowRight className="h-4 w-4" aria-hidden /></Button>
+          <Button size="lg" className="mt-8" onClick={() => router.push("/painel")}>{o.resultCta}</Button>
         </Card>
       </div>
     );

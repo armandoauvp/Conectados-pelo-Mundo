@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { FilterSelect } from "@/components/features/FilterSelect";
@@ -69,12 +69,9 @@ function WorkPageInner() {
       <Notice tone="demo" title={t.common.demoData}>{w.demoNotice}</Notice>
 
       <Card className="mt-4 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-soft text-sky"><BookOpen className="h-5 w-5" aria-hidden /></span>
-          <div>
-            <h2 className="font-semibold">{w.guideTitle}</h2>
-            <p className="text-sm text-muted">{w.guideText}</p>
-          </div>
+        <div>
+          <h2 className="font-semibold">{w.guideTitle}</h2>
+          <p className="text-sm text-muted">{w.guideText}</p>
         </div>
         <LinkButton href="/trabalho/guia" variant="outline">{w.guideCta}</LinkButton>
       </Card>

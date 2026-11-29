@@ -217,7 +217,7 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
           role="checkbox"
           aria-checked={task.done}
           aria-label={fmt(p.markDone, { task: title })}
-          onClick={() => { const d = toggleTask(task.id); toast(d ? p.completedToast : p.reopenedToast, d ? "success" : "info"); }}
+          onClick={() => toggleTask(task.id)}
           className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition-colors", task.done ? "border-success bg-success text-white dark:text-bg" : "border-border hover:border-primary")}
         >
           {task.done && <Check className="h-4 w-4" strokeWidth={3} aria-hidden />}
@@ -243,7 +243,7 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
         <div id={panelId} className="animate-fade-in space-y-4 border-t border-border p-4">
           {tpl && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{p.whyMatters}</p>
+              <p className="text-sm font-semibold">{p.whyMatters}</p>
               <p className="mt-1 text-sm leading-relaxed">{l(tpl.description)}</p>
               {tpl.sensitive && <Notice tone="warning" className="mt-3">{p.disclaimer}</Notice>}
             </div>
@@ -276,7 +276,7 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
                   </Select>
                 )}
               </Field>
-              <Button variant="ghost" size="sm" className="w-full text-danger hover:bg-danger-soft" onClick={() => { removeTask(task.id); toast(p.deletedToast, "info"); }}>
+              <Button variant="ghost" size="sm" className="w-full text-danger hover:bg-danger-soft" onClick={() => removeTask(task.id)}>
                 <Trash2 className="h-4 w-4" aria-hidden />{p.deleteTask}
               </Button>
             </div>

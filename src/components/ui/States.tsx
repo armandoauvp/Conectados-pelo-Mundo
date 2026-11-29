@@ -8,7 +8,7 @@ import { Button } from "./Button";
 export function EmptyState({ title, text, action, icon, className }: { title: string; text?: string; action?: React.ReactNode; icon?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("flex flex-col items-center rounded-2xl border border-dashed border-border bg-surface/60 px-6 py-12 text-center", className)}>
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-2 text-muted" aria-hidden>
+      <div className="mb-3 text-muted [&>svg]:h-6 [&>svg]:w-6" aria-hidden>
         {icon ?? <Inbox className="h-6 w-6" />}
       </div>
       <h3 className="text-base font-semibold">{title}</h3>

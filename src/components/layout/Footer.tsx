@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-border bg-surface pb-24 lg:pb-0">
       <div className="container grid gap-8 py-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-xs">
-          <div className="flex items-center gap-2.5"><LogoMark /><span className="font-display font-bold">{t.common.appName}</span></div>
+          <div className="flex items-center gap-2"><LogoMark className="h-9 w-9" /><span className="font-display font-extrabold">{t.common.appName}</span></div>
           <p className="mt-3 text-sm text-muted">{t.footer.about}</p>
         </div>
         {cols.map((col) => (

@@ -5,13 +5,11 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/store/AppStore";
 import type { SavedType } from "@/store/types";
-import { useToast } from "./Toast";
 
 /** Botão de salvar/remover dos favoritos com feedback visual. */
 export function SaveButton({ type, id, label, withText, className }: { type: SavedType; id: string; label: string; withText?: boolean; className?: string }) {
   const { t } = useI18n();
   const { isSaved, toggleSaved } = useStore();
-  const toast = useToast();
   const saved = isSaved(type, id);
   const Icon = saved ? BookmarkCheck : Bookmark;
   const a11y = saved ? `${t.common.removeSaved}: ${label}` : `${t.common.saveItem}: ${label}`;
@@ -25,8 +23,7 @@ export function SaveButton({ type, id, label, withText, className }: { type: Sav
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        const nowSaved = toggleSaved(type, id);
-        toast(nowSaved ? t.common.savedToast : t.common.removedToast, nowSaved ? "success" : "info");
+        toggleSaved(type, id);
       }}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-xl text-sm font-medium transition-colors",

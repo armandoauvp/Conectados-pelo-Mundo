@@ -3,17 +3,13 @@
 import { Languages } from "lucide-react";
 import { locales, localeMeta, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
-import { dictionaries } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
-import { useToast } from "../ui/Toast";
 
 export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" | "full" }) {
   const { locale, setLocale, t } = useI18n();
-  const toast = useToast();
   const change = (l: Locale) => {
     if (l === locale) return;
     setLocale(l);
-    toast(dictionaries[l].language.changed, "info");
   };
 
   if (variant === "full") {
@@ -50,7 +46,7 @@ export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" 
       >
         {locales.map((l) => (
           <option key={l} value={l} lang={localeMeta[l].htmlLang}>
-            {localeMeta[l].short} · {localeMeta[l].label}
+            {localeMeta[l].label}
           </option>
         ))}
       </select>

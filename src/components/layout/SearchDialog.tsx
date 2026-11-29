@@ -69,7 +69,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               const Icon = groupIcons[group];
               return (
                 <section key={group} aria-label={t.search.groups[group]}>
-                  <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted">{t.search.groups[group]}</h3>
+                  <h3 className="mb-1.5 text-sm font-semibold text-muted">{t.search.groups[group]}</h3>
                   <ul className="space-y-1">
                     {items.map((r) => (
                       <li key={`${r.group}-${r.id}`}>

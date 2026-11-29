@@ -49,10 +49,10 @@ export function SavedList({ items, limit }: { items: ResolvedSaved[]; limit?: nu
         const Icon = icons[item.type];
         return (
           <li key={`${item.type}-${item.id}`} className="flex items-center gap-3 py-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-primary"><Icon className="h-4 w-4" aria-hidden /></span>
+            <Icon className="h-4 w-4 shrink-0 text-muted" aria-hidden />
             <Link href={href} className="min-w-0 flex-1 hover:underline">
               <span className="block truncate text-sm font-medium">{title}</span>
-              <span className="block truncate text-xs text-muted">{t.labels.savedType[item.type]} · {subtitle}</span>
+              <span className="block truncate text-xs text-muted">{t.labels.savedType[item.type]}, {subtitle}</span>
             </Link>
             <SaveButton type={item.type} id={item.id} label={title} />
           </li>

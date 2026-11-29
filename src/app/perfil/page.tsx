@@ -215,7 +215,7 @@ export default function ProfilePage() {
             </div>
           </Card>
 
-          <div className="sticky bottom-20 z-10 flex items-center justify-end gap-3 rounded-2xl border border-border bg-surface/95 p-3 shadow-lift backdrop-blur lg:bottom-4">
+          <div className="sticky bottom-20 z-10 flex items-center justify-end gap-3 rounded-2xl border border-border bg-surface p-3 shadow-lift lg:bottom-4">
             {dirty && <p className="mr-auto text-sm text-warning" role="status">{pr.unsaved}</p>}
             <Button type="submit" loading={saving}>{pr.saveProfile}</Button>
           </div>

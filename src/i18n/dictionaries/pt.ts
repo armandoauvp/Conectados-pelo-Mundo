@@ -6,7 +6,7 @@
 const pt = {
   common: {
     appName: "Conectados pelo Mundo",
-    tagline: "Planejamento, trabalho remoto, moradia e comunidade para a sua primeira jornada.",
+    tagline: "Planejamento, trabalho remoto, moradia e comunidade para a sua primeira viagem trabalhando.",
     demo: "Demonstração",
     demoData: "Dados de demonstração",
     save: "Salvar",
@@ -132,8 +132,8 @@ const pt = {
     eyebrow: "Para quem já trabalha remotamente — ou quer chegar lá",
     title: "Sua primeira viagem trabalhando, com os pés no chão.",
     subtitle:
-      "Reunimos em um só lugar o que hoje está espalhado: planejamento, oportunidades de trabalho remoto, informações de moradia e uma comunidade para trocar experiências com quem já fez esse caminho.",
-    principles: ["Gratuito", "Em português", "Fontes indicadas", "Sem intermediação de contratos ou pagamentos"],
+      "Um checklist de 12 tarefas, vagas com a fonte indicada, custo e internet de cada destino e uma comunidade de quem já fez esse caminho.",
+    principles: "Gratuito, em português, com as fontes indicadas e sem intermediar contratos ou pagamentos.",
     ctaPrimary: "Começar meu planejamento",
     ctaSecondary: "Explorar a plataforma",
     previewTitle: "Sua preparação",
@@ -141,12 +141,13 @@ const pt = {
     previewItem1: "Confirmar se seu trabalho permite viajar",
     previewItem2: "Verificar conectividade no destino",
     previewItem3: "Criar rede de apoio",
+    previewCaption: "Exemplo de como o planejador mostra o seu progresso.",
     previewChat: "“Alguém já trabalhou de Alto Paraíso? Como é a internet?”",
     whatTitle: "O que é nomadismo digital?",
     whatText1:
       "É um modo de vida em que a pessoa trabalha de forma remota enquanto se desloca entre cidades ou países por períodos variados. Aqui, o foco é o primeiro passo: o trabalho remoto itinerante, começando por viagens dentro do Brasil.",
     whatText2:
-      "Vai muito além de viajar com um notebook: envolve forma de contratação, renda estável, moradia, conectividade, fuso horário, vistos, saúde, idiomas e rede de apoio.",
+      "Envolve forma de contratação, renda estável, moradia, conectividade, fuso horário, vistos, saúde, idiomas e rede de apoio.",
     dimensions: {
       planning: { title: "Planejamento", text: "Etapas, prazos e prioridades para sair da ideia e chegar a um plano." },
       work: { title: "Trabalho e renda", text: "Uma atividade que funcione a distância e renda que se sustente na viagem." },
@@ -158,8 +159,8 @@ const pt = {
       safety: { title: "Segurança e confiança", text: "Como evitar golpes, avaliar anúncios e manter uma rede de apoio." },
     },
     dimensionsNote: "O bem-estar (rotina, fuso horário e saúde) atravessa todos esses pontos.",
-    pillarsTitle: "Tudo o que a transição envolve, em um só lugar",
-    pillarsText: "Quatro áreas conectadas para você sair da pesquisa dispersa e chegar a um plano.",
+    pillarsTitle: "Quatro áreas para organizar a transição",
+    pillarsText: "As quatro usam o mesmo perfil: o que você responde no cadastro muda as tarefas, as vagas e os destinos sugeridos.",
     pillars: {
       planning: { title: "Planejar", text: "Checklist de 12 tarefas com prioridades, anotações e progresso salvo.", cta: "Abrir planejador" },
       work: { title: "Trabalho remoto", text: "Vagas com filtros, fonte indicada e guia de contratação.", cta: "Ver oportunidades" },
@@ -167,7 +168,7 @@ const pt = {
       community: { title: "Comunidade", text: "Perguntas, relatos de experiência, perfis e conversas com tradução.", cta: "Participar" },
     },
     realityEyebrow: "Uma conversa honesta",
-    realityTitle: "Não é uma vida perfeita. É uma escolha que exige preparação.",
+    realityTitle: "Trabalhar viajando exige preparação.",
     realityText:
       "O nomadismo digital é frequentemente apresentado como liberdade sem esforço. Na prática, envolve custos, riscos e desigualdades. Acreditamos que informação clara ajuda você a decidir se, quando e como fazer essa transição.",
     realityPoints: {
@@ -182,9 +183,9 @@ const pt = {
     realityCta: "Ler orientações de segurança",
     stepsTitle: "Como funciona",
     steps: {
-      one: { title: "Conte seu momento", text: "Um cadastro guiado em sete etapas entende sua situação de trabalho, prazos e preocupações." },
-      two: { title: "Monte seu plano", text: "Receba próximos passos personalizados e acompanhe seu progresso." },
-      three: { title: "Conecte-se", text: "Converse com quem já viveu essa transição e compartilhe o que aprendeu." },
+      one: { title: "Conte seu momento", text: "Responda sete perguntas sobre seu trabalho, seus prazos e suas preocupações." },
+      two: { title: "Monte seu plano", text: "O painel mostra as tarefas mais urgentes para o seu caso e quanto você já avançou." },
+      three: { title: "Conecte-se", text: "Pergunte a quem já viajou trabalhando e conte o que aprendeu." },
     },
     audienceTitle: "Para quem é a plataforma",
     audience: {
@@ -194,8 +195,8 @@ const pt = {
     },
     storiesTitle: "Histórias da comunidade",
     storiesNote: "Histórias fictícias da comunidade de demonstração.",
-    finalTitle: "Comece pelo que você já sabe sobre o seu momento.",
-    finalText: "Leva cerca de 2 minutos. Suas respostas ficam salvas apenas neste navegador.",
+    finalTitle: "Monte seu plano em cerca de 2 minutos.",
+    finalText: "São sete perguntas. Suas respostas ficam salvas apenas neste navegador.",
     finalPrimary: "Criar meu perfil",
     finalSecondary: "Explorar sem cadastro",
   },
@@ -366,7 +367,7 @@ const pt = {
     noProfileText: "Sem o cadastro, mostramos sugestões gerais. Leva cerca de 2 minutos.",
     noProfileCta: "Fazer o cadastro guiado",
     welcomeTitle: "Seu ponto de partida",
-    welcomeText: "Com base nas suas respostas, separamos sugestões e próximos passos para começar.",
+    welcomeText: "As próximas tarefas e as sugestões abaixo foram escolhidas a partir das suas respostas.",
     dismiss: "Entendi",
     progressTitle: "Progresso da preparação",
     tasksDone: "{done} de {total} tarefas concluídas",
@@ -391,7 +392,7 @@ const pt = {
     priorityTag: "Prioridade {p}",
   },
   planner: {
-    title: "Planejador da primeira jornada",
+    title: "Planejador da primeira viagem",
     subtitle: "Organize sua transição em etapas. Marque o que já fez, defina prioridades e registre anotações.",
     disclaimer:
       "Questões jurídicas, fiscais, migratórias e de saúde variam por país, por nacionalidade e mudam com frequência. Use este planejador como organização pessoal e confirme as informações em fontes oficiais e com profissionais especializados.",
@@ -419,7 +420,7 @@ const pt = {
     addButton: "Adicionar",
     addError: "Escreva o nome da tarefa (mínimo 3 caracteres).",
     addedToast: "Tarefa adicionada ao planejador.",
-    completedToast: "Tarefa concluída. Bom trabalho!",
+    completedToast: "Tarefa concluída.",
     reopenedToast: "Tarefa marcada como pendente.",
     reset: "Restaurar checklist padrão",
     resetConfirmTitle: "Restaurar checklist?",
@@ -427,7 +428,7 @@ const pt = {
     resetToast: "Checklist restaurado.",
     emptyFiltered: "Nenhuma tarefa com esses filtros.",
     emptyFilteredText: "Altere os filtros para ver outras tarefas.",
-    allDone: "Todas as tarefas foram concluídas! Revise anotações e mantenha seu plano de emergência à mão.",
+    allDone: "Todas as tarefas foram concluídas. Revise anotações e mantenha seu plano de emergência à mão.",
     whyMatters: "Por que importa",
     tip: "Comece pelas tarefas de prioridade alta e registre nas anotações as fontes oficiais que consultou e as datas.",
   },
@@ -544,7 +545,7 @@ const pt = {
     destinationsTitle: "Destinos para explorar",
     destinationsText: "Cards de demonstração para comparar custo mensal em reais, conectividade e infraestrutura.",
     nationalTitle: "Comece pelo Brasil",
-    nationalText: "Uma primeira viagem dentro do país permite testar a rotina sem visto, câmbio nem mudança de fuso. É o caminho gradual que a maioria das pessoas prefere.",
+    nationalText: "Uma primeira viagem dentro do país permite testar a rotina sem visto, câmbio nem mudança de fuso. Se algo não der certo, dá para voltar rápido.",
     abroadTitle: "Próximo passo: exterior",
     abroadText: "Para quando a rotina estiver testada. Exige pesquisa de visto, seguro, câmbio e fuso horário.",
     sourceNote: "Fonte: estimativas ilustrativas elaboradas para esta demonstração (nov. 2026). Não são dados oficiais.",
@@ -641,6 +642,7 @@ const pt = {
     emptyTitle: "Nada por aqui ainda",
     emptyText: "Nenhuma publicação com esses filtros. Que tal começar a conversa?",
     comments: "{n} comentários",
+    commentsOne: "{n} comentário",
     showComments: "Ver comentários",
     hideComments: "Ocultar comentários",
     addComment: "Escreva um comentário",
@@ -648,7 +650,7 @@ const pt = {
     commentSent: "Comentário publicado.",
     commentError: "O comentário precisa ter ao menos 3 caracteres.",
     noComments: "Seja a primeira pessoa a comentar.",
-    writtenIn: "Escrito em {lang}",
+    writtenIn: "escrito em {lang}",
     mentor: "Conversa com iniciantes",
     moderationTitle: "Moderação prevista",
     moderationText:
@@ -796,7 +798,7 @@ const pt = {
     contents: "Sumário",
   },
   footer: {
-    about: "Uma plataforma para apoiar a transição ao nomadismo digital com informação organizada, planejamento e comunidade.",
+    about: "Planejamento, vagas, destinos e comunidade para quem quer fazer a primeira viagem trabalhando.",
     platform: "Plataforma",
     support: "Apoio",
     legal: "Legal",

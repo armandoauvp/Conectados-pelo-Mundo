@@ -36,7 +36,6 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
     addPostComment(post.id, comment.trim(), locale);
     setComment("");
     setCommentError(null);
-    toast(c.commentSent);
   };
 
   return (
@@ -53,17 +52,17 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
             {author.mentor && <Badge tone="primary">{c.mentor}</Badge>}
           </div>
           <p className="text-xs text-muted" suppressHydrationWarning>
-            {formatRelative(post.createdAt)} · {fmt(c.writtenIn, { lang: t.labels.lang[post.lang] })}
+            {formatRelative(post.createdAt)}, {fmt(c.writtenIn, { lang: t.labels.lang[post.lang] })}
           </p>
         </div>
         <SaveButton type="post" id={post.id} label={post.title} />
       </header>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
-        <Badge tone={post.type === "question" ? "sky" : "accent"}>{t.labels.postType[post.type]}</Badge>
+        <Badge>{t.labels.postType[post.type]}</Badge>
         <Badge>{t.labels.postCategory[post.category]}</Badge>
         {destination && (
-          <Link href={`/moradia/${destination.id}`} className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium hover:bg-surface-2">
+          <Link href={`/moradia/${destination.id}`} className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium hover:bg-surface-2">
             <MapPin className="h-3 w-3" aria-hidden />{l(destination.city)}
           </Link>
         )}
@@ -87,7 +86,7 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
         </Button>
         <Button variant="ghost" size="sm" aria-expanded={open} aria-controls={commentsId} onClick={() => setOpen(!open)}>
           <MessageCircle className="h-4 w-4" aria-hidden />
-          <span>{fmt(c.comments, { n: post.comments.length })}</span>
+          <span>{fmt(post.comments.length === 1 ? c.commentsOne : c.comments, { n: post.comments.length })}</span>
         </Button>
         <div className="ml-auto">
           {author.isMe ? (
@@ -153,7 +152,7 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
         text={post.title}
         confirmLabel={t.common.delete}
         danger
-        onConfirm={() => { removePost(post.id); toast(c.deletedToast, "info"); }}
+        onConfirm={() => removePost(post.id)}
       />
     </article>
   );

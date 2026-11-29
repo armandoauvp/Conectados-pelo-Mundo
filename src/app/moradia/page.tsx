@@ -64,10 +64,7 @@ export default function HousingPage() {
             const Icon = topicIcons[topic.icon];
             return (
               <li key={topic.id} className="rounded-2xl border border-border bg-surface p-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon className="h-5 w-5" aria-hidden /></span>
-                  <h3 className="font-semibold">{l(topic.title)}</h3>
-                </div>
+                <h3 className="flex items-center gap-2 font-semibold"><Icon className="h-4 w-4 text-primary" aria-hidden />{l(topic.title)}</h3>
                 <p className="mt-2 text-sm text-muted">{l(topic.text)}</p>
                 <p className="mt-2 border-t border-border pt-2 text-xs"><span className="font-semibold">{t.common.tip}:</span> {l(topic.check)}</p>
               </li>

@@ -52,7 +52,7 @@ export function PillarNav({ pillar, className }: { pillar: Pillar; className?: s
       ) : <span />}
       <Link
         href={`/seguranca#${safetyAnchor[pillar]}`}
-        className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent hover:border-accent"
+        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
       >
         <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
         {t.pillar.safety[pillar]}

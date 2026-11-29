@@ -26,10 +26,10 @@ const config: Config = {
         sans: ["'Inter Variable'", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["'Plus Jakarta Sans Variable'", "'Inter Variable'", "ui-sans-serif", "system-ui", "sans-serif"],
       },
-      borderRadius: { xl: "0.875rem", "2xl": "1.25rem" },
+      borderRadius: { lg: "0.5rem", xl: "0.625rem", "2xl": "0.875rem" },
       boxShadow: {
-        card: "0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08)",
-        lift: "0 2px 4px rgb(15 23 42 / 0.06), 0 12px 32px -8px rgb(15 23 42 / 0.16)",
+        card: "0 1px 2px rgb(11 52 54 / 0.05)",
+        lift: "0 2px 4px rgb(11 52 54 / 0.06), 0 8px 16px -6px rgb(11 52 54 / 0.16)",
       },
       keyframes: {
         "fade-in": { from: { opacity: "0", transform: "translateY(4px)" }, to: { opacity: "1", transform: "none" } },

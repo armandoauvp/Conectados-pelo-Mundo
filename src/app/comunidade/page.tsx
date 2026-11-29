@@ -11,7 +11,6 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
-import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PillarNav } from "@/components/layout/PillarNav";
@@ -71,11 +70,12 @@ function CommunityInner() {
       <PageHeader
         title={c.title}
         subtitle={c.subtitle}
-        actions={<Button onClick={() => setComposerOpen(true)}><MessageSquarePlus className="h-4 w-4" aria-hidden />{c.newPost}</Button>}
+        actions={<Button onClick={() => setComposerOpen(true)} aria-expanded={composerOpen} aria-controls="composer"><MessageSquarePlus className="h-4 w-4" aria-hidden />{c.newPost}</Button>}
       />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
+          <Composer open={composerOpen} onClose={() => setComposerOpen(false)} />
           <div role="tablist" aria-label={c.filterType} className="flex gap-1 overflow-x-auto border-b border-border">
             {(["all", "question", "story"] as const).map((x) => (
               <button
@@ -134,7 +134,7 @@ function CommunityInner() {
                   <Avatar name={u.name} color={u.color} />
                   <div className="min-w-0 flex-1">
                     <Link href={`/pessoas/${u.id}`} className="block truncate text-sm font-semibold hover:underline">{u.name}</Link>
-                    <p className="truncate text-xs text-muted">{t.labels.area[u.area]} · {u.base}</p>
+                    <p className="truncate text-xs text-muted">{t.labels.area[u.area]}, {u.base}</p>
                   </div>
                   <Button
                     variant="secondary"
@@ -152,7 +152,6 @@ function CommunityInner() {
         </aside>
       </div>
 
-      <Composer open={composerOpen} onClose={() => setComposerOpen(false)} />
     </div>
   );
 }
@@ -182,7 +181,7 @@ function Composer({ open, onClose }: { open: boolean; onClose: () => void }) {
     const flagged = needsModeration(`${title} ${body}`);
     setTimeout(() => {
       addPost({ type, title: title.trim(), body: body.trim(), category, lang, destinationId: dest || undefined, pendingReview: flagged });
-      toast(flagged ? c.moderation : c.published, flagged ? "info" : "success");
+      if (flagged) toast(c.moderation, "info");
       setLoading(false);
       setTitle(""); setBody(""); setDest("");
       onClose();
@@ -190,19 +189,9 @@ function Composer({ open, onClose }: { open: boolean; onClose: () => void }) {
   };
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      title={c.formTitle}
-      closeLabel={t.common.close}
-      size="lg"
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>{t.common.cancel}</Button>
-          <Button type="submit" form="composer" loading={loading}>{c.publish}</Button>
-        </>
-      }
-    >
+    !open ? null : (
+    <Card as="section" aria-labelledby="composer-title" className="mb-6 p-5 sm:p-6">
+      <h2 id="composer-title" className="mb-4 text-lg font-semibold">{c.formTitle}</h2>
       <form id="composer" onSubmit={submit} className="space-y-4" noValidate>
         <fieldset>
           <legend className="mb-2 text-sm font-medium">{c.type}</legend>
@@ -216,7 +205,7 @@ function Composer({ open, onClose }: { open: boolean; onClose: () => void }) {
           </div>
         </fieldset>
         <Field label={c.postTitle} error={errors.title}>
-          {(f) => <Input {...f} data-autofocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={c.postTitlePlaceholder} maxLength={120} />}
+          {(f) => <Input {...f} autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={c.postTitlePlaceholder} maxLength={120} />}
         </Field>
         <Field label={c.body} error={errors.body} hint={`${body.length}/1500 ${t.common.character}`}>
           {(f) => <Textarea {...f} value={body} onChange={(e) => setBody(e.target.value)} placeholder={c.bodyPlaceholder} maxLength={1500} className="min-h-[140px]" />}
@@ -241,8 +230,13 @@ function Composer({ open, onClose }: { open: boolean; onClose: () => void }) {
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
           {c.rulesNote} <Link href="/seguranca#regras" className="font-medium text-primary hover:underline" onClick={onClose}>{c.rulesLink}</Link>.
         </p>
+        <div className="flex justify-end gap-2 border-t border-border pt-4">
+          <Button variant="ghost" onClick={onClose}>{t.common.cancel}</Button>
+          <Button type="submit" loading={loading}>{c.publish}</Button>
+        </div>
       </form>
-    </Modal>
+    </Card>
+    )
   );
 }
 

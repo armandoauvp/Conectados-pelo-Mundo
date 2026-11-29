@@ -1,18 +1,15 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Circle, Lightbulb, MapPin, MessageCircle, Sparkles, X } from "lucide-react";
+import { CheckCircle2, Circle, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { DestinationArt } from "@/components/features/DestinationArt";
 import { JobCard } from "@/components/features/JobCard";
 import { SavedList, useResolvedSaved } from "@/components/features/SavedList";
 import { Avatar } from "@/components/ui/Avatar";
-import { Badge } from "@/components/ui/Badge";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/Button";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Progress, ProgressRing } from "@/components/ui/Progress";
 import { EmptyState, Skeleton } from "@/components/ui/States";
-import { useToast } from "@/components/ui/Toast";
 import type { TaskCategory } from "@/data/types";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useFeed } from "@/lib/community";
@@ -28,7 +25,6 @@ export default function DashboardPage() {
   const progress = usePlannerProgress();
   const feed = useFeed();
   const saved = useResolvedSaved();
-  const toast = useToast();
   const d = t.dashboard;
   const profile = state.profile;
 
@@ -72,7 +68,7 @@ export default function DashboardPage() {
             <p className="text-muted">{d.subtitle}</p>
           </div>
         </div>
-        <LinkButton href="/planejador" variant="outline">{d.openPlanner}<ArrowRight className="h-4 w-4" aria-hidden /></LinkButton>
+        <LinkButton href="/planejador" variant="outline">{d.openPlanner}</LinkButton>
       </div>
 
       {!profile && (
@@ -87,27 +83,19 @@ export default function DashboardPage() {
 
       {profile && state.prefs.welcomePending && (
         <Card as="section" aria-labelledby="welcome-title" className="relative mt-6 overflow-hidden border-primary/30 p-5 sm:p-6">
-          <div className="absolute inset-y-0 left-0 w-1.5 bg-primary" aria-hidden />
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Sparkles className="h-4 w-4" aria-hidden />{d.welcomeTitle}</p>
+              <p className="text-sm font-semibold text-primary">{d.welcomeTitle}</p>
               <h2 id="welcome-title" className="mt-1 text-lg font-semibold">{d.welcomeText}</h2>
               <p className="mt-1 text-sm text-muted">{fmt(d.suggestionsBasedOn, { items: formatList(profile.concerns.map((c) => c === "other" && profile.concernOther ? profile.concernOther : t.labels.concern[c])) })}</p>
             </div>
-            <button type="button" onClick={dismissWelcome} className="rounded-lg p-1.5 text-muted hover:bg-surface-2" aria-label={d.dismiss}><X className="h-5 w-5" /></button>
+            <button type="button" onClick={dismissWelcome} className="-m-2 rounded-lg p-2.5 text-muted hover:bg-surface-2" aria-label={d.dismiss}><X className="h-5 w-5" /></button>
           </div>
-          <ol className="mt-4 grid gap-3 md:grid-cols-3">
-            {tasks.slice(0, 3).map((task, i) => (
-              <li key={task.id} className="rounded-xl bg-surface-2 p-3 text-sm">
-                <span className="text-xs font-semibold text-primary">{i + 1}.</span> {taskTitle(task, l)}
-              </li>
-            ))}
-          </ol>
-          <Button variant="secondary" size="sm" className="mt-4" onClick={dismissWelcome}>{d.dismiss}</Button>
         </Card>
       )}
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="grid content-start gap-4">
         {/* Progresso */}
         <Card as="section" aria-labelledby="progress-title" className="p-5">
           <CardHeader id="progress-title" title={d.progressTitle} />
@@ -116,7 +104,7 @@ export default function DashboardPage() {
             <div>
               <p className="text-sm">{fmt(d.tasksDone, { done: progress.done, total: progress.total })}</p>
               <Link href="/planejador" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-                {d.openPlanner}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                {d.openPlanner}
               </Link>
             </div>
           </div>
@@ -131,6 +119,8 @@ export default function DashboardPage() {
             <div className="flex justify-between gap-3"><dt className="text-muted">{d.profileDestination}</dt><dd className="text-right font-medium">{profile?.destination || (profile?.regions.length ? profile.regions.map((r) => t.labels.region[r]).join(", ") : d.notDefined)}</dd></div>
           </dl>
         </Card>
+
+        </div>
 
         {/* Checklist por área */}
         <Card as="section" aria-labelledby="checklist-title" className="p-5">
@@ -163,13 +153,13 @@ export default function DashboardPage() {
                       role="checkbox"
                       aria-checked={task.done}
                       aria-label={fmt(t.planner.markDone, { task: title })}
-                      onClick={() => { const nowDone = toggleTask(task.id); toast(nowDone ? t.planner.completedToast : t.planner.reopenedToast); }}
+                      onClick={() => toggleTask(task.id)}
                       className="text-muted hover:text-primary"
                     >
                       <Circle className="h-5 w-5" aria-hidden />
                     </button>
                     <span className="flex-1 text-sm font-medium">{title}</span>
-                    <Badge tone={task.priority === "high" ? "accent" : task.priority === "medium" ? "sky" : "neutral"}>{fmt(d.priorityTag, { p: t.labels.priority[task.priority] })}</Badge>
+                    <span className="whitespace-nowrap text-xs text-muted">{fmt(d.priorityTag, { p: t.labels.priority[task.priority] })}</span>
                   </li>
                 );
               })}
@@ -180,15 +170,14 @@ export default function DashboardPage() {
         {/* Sugestões */}
         <Card as="section" aria-labelledby="sugg-title" className="p-5">
           <CardHeader id="sugg-title" title={d.suggestionsTitle} />
-          <ul className="mt-3 space-y-2.5">
+          <ul className="mt-3">
             {suggestions.map((s) => (
               <li key={s.id}>
-                <Link href={s.href} className="flex gap-3 rounded-xl border border-border p-3 hover:bg-surface-2">
-                  <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                <Link href={s.href} className="block border-t border-border py-3 first:border-t-0 hover:text-primary">
                   <span>
                     <span className="block text-sm font-semibold">{l(s.title)}</span>
                     <span className="block text-sm text-muted">{l(s.text)}</span>
-                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary">{l(s.cta)}<ArrowRight className="h-3 w-3" aria-hidden /></span>
+                    <span className="mt-1 block text-sm font-semibold text-primary">{l(s.cta)}</span>
                   </span>
                 </Link>
               </li>
@@ -217,10 +206,9 @@ export default function DashboardPage() {
             {posts.map((p) => (
               <li key={p.id}>
                 <Link href={`/comunidade?post=${p.id}`} className="flex gap-3 py-3 hover:opacity-80">
-                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden />
                   <span className="min-w-0">
                     <span className="block text-sm font-medium" lang={p.lang}>{p.title}</span>
-                    <span className="text-xs text-muted">{t.labels.postCategory[p.category]} · {fmt(t.community.comments, { n: p.comments.length })}</span>
+                    <span className="text-xs text-muted">{t.labels.postCategory[p.category]}, {fmt(p.comments.length === 1 ? t.community.commentsOne : t.community.comments, { n: p.comments.length })}</span>
                   </span>
                 </Link>
               </li>
@@ -228,9 +216,8 @@ export default function DashboardPage() {
           </ul>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {dests.map((dst) => (
-              <Link key={dst.id} href={`/moradia/${dst.id}`} className="overflow-hidden rounded-xl border border-border hover:shadow-card">
-                <DestinationArt palette={dst.palette} seed={dst.id} className="h-14" />
-                <span className="flex items-center gap-1 px-3 py-2 text-sm font-medium"><MapPin className="h-3.5 w-3.5 text-muted" aria-hidden />{l(dst.city)}</span>
+              <Link key={dst.id} href={`/moradia/${dst.id}`} className="overflow-hidden rounded-xl border border-border transition-colors duration-150 hover:border-primary">
+                <span className="block px-3 py-2.5 text-sm font-medium">{l(dst.city)}</span>
               </Link>
             ))}
           </div>

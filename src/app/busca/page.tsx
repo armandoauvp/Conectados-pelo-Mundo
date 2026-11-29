@@ -42,7 +42,7 @@ function SearchInner() {
           const Icon = groupIcons[g];
           return (
             <section key={g} aria-labelledby={`g-${g}`}>
-              <h2 id={`g-${g}`} className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted">{t.search.groups[g]} ({items.length})</h2>
+              <h2 id={`g-${g}`} className="mb-2 text-base font-semibold">{t.search.groups[g]} ({items.length})</h2>
               <Card className="divide-y divide-border">
                 {items.map((r) => (
                   <Link key={`${r.group}-${r.id}`} href={r.href} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2">

@@ -67,7 +67,7 @@ export const users: DemoUser[] = [
     timezone: "UTC+1",
     mentor: true,
     allowMessages: true,
-    color: "#6B4FA0",
+    color: "#0B3436",
     bio: {
       pt: "Fundador de uma pequena consultoria de dados. Falo sobre vistos, mobilidade desigual e os bastidores de viajar com passaporte africano.",
       en: "Founder of a small data consultancy. I talk about visas, unequal mobility and what it's really like to travel on an African passport.",
@@ -121,7 +121,7 @@ export const users: DemoUser[] = [
     timezone: "UTC+7",
     mentor: true,
     allowMessages: true,
-    color: "#B82630",
+    color: "#5A6F70",
     bio: {
       pt: "Tradutora nipo-brasileira. Viajo há cinco anos e falo abertamente sobre saúde mental, rotina e solidão na estrada.",
       en: "Japanese-Brazilian translator. I've been traveling for five years and talk openly about mental health, routine and loneliness on the road.",

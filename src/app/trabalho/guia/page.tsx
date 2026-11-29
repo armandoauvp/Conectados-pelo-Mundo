@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CircleMinus, CirclePlus, ClipboardCheck, Route, Stethoscope } from "lucide-react";
+import { ArrowRight, CircleMinus, CirclePlus } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
@@ -49,7 +49,7 @@ export default function GuidePage() {
                 </div>
                 <SaveButton type="guide" id={x.id} label={l(x.title)} />
               </div>
-              <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted">{g.whatIs}</h3>
+              <h3 className="mt-5 text-sm font-semibold">{g.whatIs}</h3>
               <p className="mt-1.5 leading-relaxed">{l(x.whatIs)}</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl bg-success-soft p-4">
@@ -61,12 +61,9 @@ export default function GuidePage() {
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{x.cons.map((p, i) => <li key={i}>{l(p)}</li>)}</ul>
                 </div>
               </div>
-              <div className="mt-4 flex gap-3 rounded-xl border border-border p-4">
-                <Route className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                <div>
-                  <h3 className="text-sm font-semibold">{g.forNomads}</h3>
-                  <p className="mt-0.5 text-sm text-muted">{l(x.forNomads)}</p>
-                </div>
+              <div className="mt-4 rounded-xl border border-border p-4">
+                <h3 className="text-sm font-semibold">{g.forNomads}</h3>
+                <p className="mt-0.5 text-sm text-muted">{l(x.forNomads)}</p>
               </div>
               <Link href={`/trabalho?vinculo=${x.contract}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 {g.seeJobs}<ArrowRight className="h-4 w-4" aria-hidden />
@@ -75,7 +72,7 @@ export default function GuidePage() {
           ))}
 
           <Card as="section" id="regulamentadas" aria-labelledby="reg-t" className="scroll-mt-24 p-5 sm:p-6">
-            <h2 id="reg-t" className="flex items-center gap-2 text-xl font-bold"><Stethoscope className="h-5 w-5 text-primary" aria-hidden />{g.regulated.title}</h2>
+            <h2 id="reg-t" className="text-xl font-bold">{g.regulated.title}</h2>
             <p className="mt-2 leading-relaxed">{g.regulated.text}</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">{g.regulated.items.map((x, i) => <li key={i}>{x}</li>)}</ul>
           </Card>
@@ -135,7 +132,7 @@ function ViabilityCheck() {
   const result = answered < viabilityKeys.length ? null : score === 5 ? v.resultReady : score >= 3 ? v.resultAdjust : v.resultPrepare;
   return (
     <Card as="section" id="viabilidade" aria-labelledby="via-t" className="scroll-mt-24 p-5 sm:p-6">
-      <h2 id="via-t" className="flex items-center gap-2 text-xl font-bold"><ClipboardCheck className="h-5 w-5 text-primary" aria-hidden />{v.title}</h2>
+      <h2 id="via-t" className="text-xl font-bold">{v.title}</h2>
       <p className="mt-1 text-muted">{v.text}</p>
       <ol className="mt-4 space-y-3">
         {viabilityKeys.map((k, i) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, CheckCircle2, FileText, Handshake, HeartHandshake, Home, Lock, Scale, ShieldCheck, Users } from "lucide-react";
+import { CheckCircle2, FileText } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -13,9 +13,6 @@ import { safetySections, transparencyItems } from "@/data/safety";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useStore } from "@/store/AppStore";
 
-const sectionIcons: Record<string, typeof ShieldCheck> = {
-  "vagas-suspeitas": BriefcaseBusiness, moradia: Home, "rede-de-apoio": HeartHandshake, "dados-pessoais": Lock, negociacoes: Handshake, regras: Users,
-};
 const reportTypes = ["job", "housing", "harassment", "scam", "privacy", "other"] as const;
 
 export default function SafetyPage() {
@@ -37,37 +34,27 @@ export default function SafetyPage() {
           </ul>
         </nav>
 
-        <div className="min-w-0 space-y-5">
-          {safetySections.map((x) => {
-            const Icon = sectionIcons[x.id] ?? ShieldCheck;
-            return (
-              <Card as="section" key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 p-5 sm:p-6">
-                <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary"><Icon className="h-5 w-5" aria-hidden /></span>
-                  <div>
-                    <h2 id={`${x.id}-t`} className="text-lg font-semibold">{l(x.title)}</h2>
-                    <p className="mt-0.5 text-sm text-muted">{l(x.intro)}</p>
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-2.5">
-                  {x.items.map((item, i) => (
-                    <li key={i} className="flex gap-2.5 text-sm leading-relaxed"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{l(item)}</li>
-                  ))}
-                </ul>
-              </Card>
-            );
-          })}
+        <div className="min-w-0 space-y-10">
+          {safetySections.map((x) => (
+            <section key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 border-t border-border pt-6 first:border-t-0 first:pt-0">
+              <h2 id={`${x.id}-t`} className="text-xl font-bold">{l(x.title)}</h2>
+              <p className="mt-1 max-w-2xl text-muted">{l(x.intro)}</p>
+              <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-primary">
+                {x.items.map((item, i) => <li key={i}>{l(item)}</li>)}
+              </ul>
+            </section>
+          ))}
 
-          <section id="transparencia" aria-labelledby="tr-t" className="scroll-mt-24">
-            <h2 id="tr-t" className="mb-3 text-lg font-semibold">{s.transparencyTitle}</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+          <section id="transparencia" aria-labelledby="tr-t" className="scroll-mt-24 border-t border-border pt-6">
+            <h2 id="tr-t" className="mb-3 text-xl font-bold">{s.transparencyTitle}</h2>
+            <dl className="grid gap-x-8 sm:grid-cols-2">
               {transparencyItems.map((item, i) => (
-                <div key={i} className="rounded-2xl border border-border bg-surface p-4">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold"><Scale className="h-4 w-4 text-sky" aria-hidden />{l(item.title)}</h3>
-                  <p className="mt-1.5 text-sm text-muted">{l(item.text)}</p>
+                <div key={i} className="border-t border-border py-3">
+                  <dt className="text-sm font-semibold">{l(item.title)}</dt>
+                  <dd className="mt-1 text-sm text-muted">{l(item.text)}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
 
           <ReportForm />
@@ -77,7 +64,7 @@ export default function SafetyPage() {
             <p className="text-sm text-muted">{s.legalDemo}</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {[["/termos", s.terms], ["/privacidade", s.privacy]].map(([href, label]) => (
-                <Link key={href} href={href} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 hover:shadow-card">
+                <Link key={href} href={href} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors duration-150 hover:border-primary">
                   <FileText className="h-5 w-5 text-primary" aria-hidden /><span className="font-medium">{label}</span>
                 </Link>
               ))}

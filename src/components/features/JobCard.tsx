@@ -31,11 +31,11 @@ export function JobCard({ job, compact }: { job: Job; compact?: boolean }) {
   const salary = useSalary();
   const title = l(job.title);
   return (
-    <article className={cn("group relative flex flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-shadow hover:shadow-lift", compact && "p-4")}>
+    <article className={cn("group relative flex flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors duration-150 hover:border-primary", compact && "p-4")}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap gap-1.5">
-            <Badge tone="sky">{t.labels.contract[job.contract]}</Badge>
+            <Badge>{t.labels.contract[job.contract]}</Badge>
             {job.verified ? <VerifiedBadge /> : <Badge title={t.work.unverifiedHint}>{t.work.unverified}</Badge>}
           </div>
           <h3 className="font-semibold leading-snug">
@@ -54,7 +54,7 @@ export function JobCard({ job, compact }: { job: Job; compact?: boolean }) {
           <div className="flex items-center gap-1.5"><Languages className="h-3.5 w-3.5 text-muted" aria-hidden /><dt className="sr-only">{t.work.language}</dt><dd>{job.languages.map((x) => t.labels.lang[x]).join(", ")}</dd></div>
           <div className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-muted" aria-hidden /><dt className="sr-only">{t.work.timezone}</dt><dd>{job.tzGroup === "flexible" ? t.labels.tzGroup.flexible : job.timezone}</dd></div>
           <div className="flex items-center gap-1.5"><Globe2 className="h-3.5 w-3.5 text-muted" aria-hidden /><dt className="sr-only">{t.work.region}</dt><dd>{t.labels.region[job.region]}</dd></div>
-          <div><dt className="sr-only">{t.work.level}</dt><dd className="text-muted">{t.labels.level[job.level]} · {t.labels.area[job.area]}</dd></div>
+          <div><dt className="sr-only">{t.work.level}</dt><dd className="text-muted">{t.labels.level[job.level]}, {t.labels.area[job.area]}</dd></div>
         </dl>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-sm">

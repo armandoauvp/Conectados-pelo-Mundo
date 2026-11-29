@@ -12,7 +12,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const items = navItems(t);
   return (
-    <nav aria-label={t.nav.mobileNav} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+    <nav aria-label={t.nav.mobileNav} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
       <ul className="grid grid-cols-5">
         {items.map(({ href, label, icon: Icon, match }) => {
           const active = isActive(pathname, href, match);

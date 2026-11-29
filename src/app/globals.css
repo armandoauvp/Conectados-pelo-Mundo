@@ -9,8 +9,8 @@
     --surface: 255 255 255;
     --surface-2: 240 239 233;
     --border: 224 221 212;
-    --fg: 21 29 41;
-    --muted: 84 94 108;
+    --fg: 16 38 40;
+    --muted: 72 92 94;
     --primary: 14 94 99;
     --primary-fg: 255 255 255;
     --primary-soft: 222 238 236;
@@ -29,12 +29,12 @@
   }
 
   .dark {
-    --bg: 13 18 25;
-    --surface: 20 27 36;
-    --surface-2: 29 37 48;
-    --border: 45 55 69;
-    --fg: 232 235 239;
-    --muted: 156 166 180;
+    --bg: 11 22 23;
+    --surface: 17 31 32;
+    --surface-2: 25 42 43;
+    --border: 42 62 63;
+    --fg: 230 238 237;
+    --muted: 160 178 177;
     --primary: 98 199 192;
     --primary-fg: 6 30 32;
     --primary-soft: 20 54 56;
