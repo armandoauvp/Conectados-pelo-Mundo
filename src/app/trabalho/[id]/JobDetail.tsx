@@ -51,7 +51,7 @@ export function JobDetail({ id }: { id: string }) {
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
             <div className="min-w-0">
               <div className="flex flex-wrap gap-1.5">
-                <Badge tone="sky">{t.labels.contract[job.contract]}</Badge>
+                <Badge>{t.labels.contract[job.contract]}</Badge>
                 {job.verified ? <VerifiedBadge /> : <Badge title={w.unverifiedHint}>{w.unverified}</Badge>}
                 <Badge tone="accent">{t.common.demo}</Badge>
               </div>

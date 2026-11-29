@@ -23,7 +23,6 @@ import type { PlannerTask } from "@/store/types";
 
 const priorities: Priority[] = ["high", "medium", "low"];
 const categories: TaskCategory[] = ["planning", "work", "contract", "housing", "connectivity", "documents", "community", "safety", "wellbeing"];
-const priorityTone = { high: "accent", medium: "sky", low: "neutral" } as const;
 
 export default function PlannerPage() {
   const { t, fmt } = useI18n();
@@ -225,11 +224,11 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
         <div className="min-w-0 flex-1">
           <p className={cn("text-sm font-medium sm:text-[15px]", task.done && "text-muted line-through")}>{title}</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
-            <Badge tone={priorityTone[task.priority]}>{t.labels.priority[task.priority]}</Badge>
+            <Badge>{t.labels.priority[task.priority]}</Badge>
             <Badge>{t.labels.taskCategory[task.category]}</Badge>
-            {task.custom && <Badge tone="primary">{p.customBadge}</Badge>}
+            {task.custom && <Badge>{p.customBadge}</Badge>}
             {tpl?.sensitive && <Badge tone="warning"><Scale className="h-3 w-3" aria-hidden />{t.common.important}</Badge>}
-            {task.notes && <Badge tone="neutral">✎ {p.notes}</Badge>}
+            {task.notes && <Badge>{p.notes}</Badge>}
           </div>
         </div>
         <button type="button" onClick={onToggleOpen} aria-expanded={open} aria-controls={panelId} className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-fg">

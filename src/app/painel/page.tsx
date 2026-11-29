@@ -3,6 +3,7 @@
 import { CheckCircle2, Circle, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { DestinationArt } from "@/components/features/DestinationArt";
 import { JobCard } from "@/components/features/JobCard";
 import { SavedList, useResolvedSaved } from "@/components/features/SavedList";
 import { Avatar } from "@/components/ui/Avatar";
@@ -217,6 +218,7 @@ export default function DashboardPage() {
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {dests.map((dst) => (
               <Link key={dst.id} href={`/moradia/${dst.id}`} className="overflow-hidden rounded-xl border border-border transition-colors duration-150 hover:border-primary">
+                <DestinationArt palette={dst.palette} seed={dst.id} className="h-14" />
                 <span className="block px-3 py-2.5 text-sm font-medium">{l(dst.city)}</span>
               </Link>
             ))}

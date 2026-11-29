@@ -3,6 +3,7 @@
 import { Clock, Languages, Wifi } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import { DestinationArt } from "./DestinationArt";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { Destination } from "@/data/types";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -24,12 +25,13 @@ export function DestinationCard({ destination: d }: { destination: Destination }
   const city = l(d.city);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-colors duration-150 hover:border-primary">
+      <div className="relative">
+        <DestinationArt palette={d.palette} seed={d.id} />
+        <Badge className="absolute left-3 top-3 bg-surface">{t.common.demo}</Badge>
+        <div className="absolute right-2 top-2 z-10 rounded-xl bg-surface"><SaveButton type="destination" id={d.id} label={city} /></div>
+      </div>
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-2">
-          <Badge>{t.common.demo}</Badge>
-          <SaveButton type="destination" id={d.id} label={city} className="relative z-10 -mr-1 -mt-1" />
-        </div>
-        <h3 className="mt-2 text-lg font-semibold">
+        <h3 className="text-lg font-semibold">
           <Link href={`/moradia/${d.id}`} className="after:absolute after:inset-0 focus:outline-none">{city}</Link>
         </h3>
         <p className="text-sm text-muted">{l(d.country)}</p>

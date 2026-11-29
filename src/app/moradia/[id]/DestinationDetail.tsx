@@ -3,6 +3,7 @@
 import { ArrowLeft, CircleMinus, CirclePlus, Clock, Coins, Languages, Laptop, ListPlus, ShieldCheck, Wifi } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { DestinationArt } from "@/components/features/DestinationArt";
 import { ConnectivityMeter } from "@/components/features/DestinationCard";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
@@ -72,6 +73,9 @@ function Content({ d }: { d: Destination }) {
 
   return (
     <>
+      <div className="relative mt-6 overflow-hidden rounded-2xl border border-border">
+        <DestinationArt palette={d.palette} seed={d.id} className="h-36 sm:h-48" />
+      </div>
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <Badge tone="accent">{t.common.demoData}</Badge>
