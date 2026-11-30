@@ -237,12 +237,12 @@ export default function HomePage() {
 
       {/* CTA FINAL */}
       <section className="container py-20">
-        <Reveal className="flex flex-col items-start gap-6 rounded-2xl bg-primary px-8 py-10 text-primary-fg sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal className="flex flex-col items-start gap-6 rounded-2xl bg-[#0E5E63] px-8 py-10 text-[#FAF6F1] sm:px-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex max-w-2xl items-center gap-6">
             <Nana pose="comemorando" tone="sand" className="hidden h-28 w-28 shrink-0 sm:block" />
             <div>
-            <h2 className="text-title-2 text-primary-fg sm:text-title-1">{h.finalTitle}</h2>
-            <p className="mt-2 text-primary-fg/80">{h.finalText}</p>
+            <h2 className="text-title-2 text-[#FAF6F1] sm:text-title-1">{h.finalTitle}</h2>
+            <p className="mt-2 text-[#FAF6F1]/80">{h.finalText}</p>
             </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
